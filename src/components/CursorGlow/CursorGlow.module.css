@@ -1,0 +1,59 @@
+/* hide the native cursor everywhere while our custom one is active */
+.cursorHidden,
+.cursorHidden a,
+.cursorHidden button,
+.cursorHidden [role='button'] {
+  cursor: none;
+}
+
+.particlesContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -7px 0 0 -7px; /* Center the 14px icon */
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 4px rgba(143, 211, 244, 0.8));
+}
+
+.mainCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Strong dark outline to make it visible on white/light backgrounds */
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 4px rgba(0, 0, 0, 0.4));
+}
+
+.mainSnowflake {
+  animation: slowSpin 10s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mainSnowflake {
+    animation: none;
+  }
+}

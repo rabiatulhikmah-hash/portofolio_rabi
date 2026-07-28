@@ -1,0 +1,291 @@
+.projects {
+  padding: 120px 24px;
+  background: var(--bg-deep);
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ice-cyan);
+  margin-bottom: 16px;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  color: var(--frost);
+}
+
+.list {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* ---- card shell ---- */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--bg-deep);
+  overflow: hidden;
+  isolation: isolate;
+
+  /* scroll-reveal starting state */
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  border-color: transparent;
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -20px rgba(16, 28, 40, 0.18);
+}
+
+/* ---- thumbnail (screenshot / preview) ---- */
+
+.thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-navy-light);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .thumbImg {
+  transform: scale(1.06);
+}
+
+.thumbFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.55);
+  background: linear-gradient(135deg, var(--ice-cyan), var(--pink));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .thumbFallback {
+  transform: scale(1.06);
+}
+
+/* thumbContain — buat screenshot mobile (portrait). Daripada di-cover &
+   kepotong atas-bawahnya, HP-nya ditampilkan utuh (object-fit: contain)
+   ngambang di tengah backdrop gradient, kayak preview app di App Store. */
+.thumbContain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+  background: linear-gradient(135deg, var(--ice-cyan), var(--pink));
+}
+
+.thumbContain .thumbImg {
+  width: auto;
+  height: 100%;
+  max-width: 62%;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 16px 34px rgba(10, 26, 46, 0.35);
+}
+
+/* ---- body (everything below the image) ---- */
+
+.body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px 28px 26px;
+}
+
+/* thin gradient line that grows in from the left on hover, sits right under the image */
+.body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ice-cyan), var(--pink));
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .body::before {
+  width: 100%;
+}
+
+/* ---- header ---- */
+
+.header {
+  margin-bottom: 14px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--frost);
+}
+
+.tag {
+  font-size: 0.85rem;
+  color: var(--ice-cyan);
+  font-family: var(--font-mono);
+  margin-top: 6px;
+}
+
+.meta {
+  font-size: 0.78rem;
+  color: var(--ice);
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ice);
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+/* ---- stack pills ---- */
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.stackItem {
+  font-size: 0.76rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 61, 138, 0.1);
+  color: var(--pink-light);
+  font-family: var(--font-mono);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.stackItem:hover {
+  background: rgba(255, 61, 138, 0.18);
+  transform: translateY(-1px);
+}
+
+/* ---- links ---- */
+
+.links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--frost);
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--pink);
+}
+
+.linkArrow {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-left: -4px;
+}
+
+.link:hover .linkArrow {
+  transform: translateX(3px);
+}
+
+.noLink {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  color: var(--ice);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- mobile ---- */
+
+@media (max-width: 640px) {
+  .projects {
+    padding: 80px 20px;
+  }
+
+  .list {
+    margin-top: 36px;
+    gap: 22px;
+  }
+
+  .thumb {
+    aspect-ratio: 16 / 11;
+  }
+
+  .body {
+    padding: 22px 20px 22px;
+  }
+
+  .name {
+    font-size: 1.1rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .links {
+    gap: 16px;
+  }
+}

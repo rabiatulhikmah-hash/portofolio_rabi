@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap');
+
+.heroWrapper {
+  position: relative;
+}
+
+.stickyStage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  /* Remove justify-content center so we can position elements freely */
+}
+
+/* 1. Base gradient — blue at the top fading to near-white at the bottom,
+   matching the snowflake reference photo so the frost layer blends into
+   it naturally instead of sitting on a mismatched diagonal pink/blue base. */
+.waterBase {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* Dulu turun sampai #ffffff murni di 100% — di titik itulah teks & badge
+     duduk, jadi area di belakangnya jadi "kosong putih polos" yang kontras
+     keras sama bagian atas yang penuh tekstur salju. Sekarang tetap ada
+     sedikit rona biru-es sampai ke bawah supaya nyambung, nggak putus. */
+  background: linear-gradient(180deg, #4f97cf 0%, #86bfe0 40%, #c9e6f2 72%, #eaf6fb 100%);
+}
+
+/* 2. Frost Layer — photo texture, revealed from the edges inward.
+   `--frost-reach` (0 → 1) comes from JS scroll progress. At 0 only a thin
+   rim near the edges is visible (like a window that just started icing
+   over); at 1 the whole pane is covered, same as the reference photo. */
+.frostLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* The new reference photo is already a proper blue-to-white snowflake
+     background, so it's used as one single full image (no repeat/tiling)
+     instead of being sliced into small tiles like before. */
+  background-image: url('/hero/frost-snowflakes.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center top;
+
+  /* Was too subtle — with the dark vignette layer removed the frost needs
+     more of its own contrast to read clearly as ice instead of haze. */
+  filter: contrast(1.5) brightness(0.97) saturate(1.15);
+
+  /* Screen mode: area terang (putih) tetap putih, area gelap jadi transparan sehingga latar biru/pink kelihatan */
+  mix-blend-mode: screen;
+
+  /* Center stays clear longest; the clear radius shrinks toward 0 as
+     --frost-reach grows, so ice reads as creeping in from every side.
+     Radius awal diperkecil (62% -> 42%) — sebelumnya area "bersih" di
+     tengah nyaris menutupi seluruh layar, jadi teksturnya cuma keliatan
+     tipis banget di pinggir dan area di belakang teks jadi blank total. */
+  --clear-r: calc(42% - (var(--frost-reach, 0) * 38%));
+  --edge-r: calc(78% - (var(--frost-reach, 0) * 66%));
+  mask-image: radial-gradient(ellipse at center, transparent var(--clear-r), #000 var(--edge-r));
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent var(--clear-r), #000 var(--edge-r));
+
+  will-change: opacity, mask-image;
+}
+
+/* 2b. Fine generated ice-crystal noise (pure SVG, no network needed) —
+   layered on top of the photo for extra sparkle/detail near the edges,
+   using the same growing mask so it thickens together with the photo. */
+.frostNoise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Was a flat 0.85 regardless of scroll — meant a faint ring of noise was
+     always visible near the edges even before any scrolling happened.
+     Tying it to --frost-reach makes it truly zero until the user starts
+     scrolling, matching the rest of the frost. */
+  opacity: calc(var(--frost-reach, 0) * 0.85);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.85 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
+  mix-blend-mode: screen;
+
+  --clear-r: calc(40% - (var(--frost-reach, 0) * 38%));
+  --edge-r: calc(74% - (var(--frost-reach, 0) * 64%));
+  mask-image: radial-gradient(ellipse at center, transparent var(--clear-r), #000 var(--edge-r));
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent var(--clear-r), #000 var(--edge-r));
+
+  will-change: mask-image;
+}
+
+/* 2c. Corner blooms — ice always forms thickest in the corners first.
+   Four soft radial blobs that grow and brighten as you scroll, so the
+   corners visibly "lead" the freeze rather than everything filling in
+   at a uniform rate. */
+.frostCorners {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.95) 0%, transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.95) 0%, transparent 60%),
+    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.9) 0%, transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.9) 0%, transparent 60%);
+  mix-blend-mode: screen;
+  opacity: calc(var(--frost-reach, 0) * 0.9);
+  transform: scale(calc(0.55 + var(--frost-reach, 0) * 0.85));
+  transform-origin: center;
+  will-change: opacity, transform;
+}
+
+/* 3. Text Content — centered, matching the reference layout.
+   (No separate vignette layer anymore — it read as a dark oval blob behind
+   the text and was also dimming the frost underneath it. Readability now
+   comes purely from text-shadow on each element, hugging the letters.) */
+.content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 6vh;
+}
+
+/* Role tags — "Full-Stack / Web / Developer" stamped in one after another,
+   each its own little pill, instead of one flat line of text. */
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  padding: 7px 14px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+  /* Pill "stamps" in the instant its first letter appears, then just grows
+     in width as more characters get typed into it — no separate pop/scale
+     animation needed since the typing itself carries the motion. */
+  animation: tagArrive 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+  will-change: transform, opacity;
+}
+
+.tag:not(.tag_typing) {
+  animation: tagArrive 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.1) both, tagFloat 3.8s ease-in-out infinite 0.4s;
+}
+
+@keyframes tagArrive {
+  0% { opacity: 0; transform: translateY(6px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Blinking text-cursor at the end of the pill currently being typed —
+   the left-to-right "typing" cue that drives the whole row's cascade. */
+.tag_typing .caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 3px;
+  background: currentColor;
+  vertical-align: -0.12em;
+  animation: caretBlink 0.85s steps(1, end) infinite;
+}
+
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.tag_accent {
+  color: #fff;
+  background: var(--pink);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  /* Torn/stamped bottom edge, à la a price-tag sticker — scales with any
+     text length since it's a repeating pattern, not a fixed clip-path. */
+  padding-bottom: 12px;
+  background-image:
+    linear-gradient(-45deg, var(--pink) 6px, transparent 0),
+    linear-gradient(45deg, var(--pink) 6px, transparent 0);
+  background-size: 12px 12px;
+  background-position: 0 100%, 6px 100%;
+  background-repeat: repeat-x;
+  background-color: var(--pink);
+}
+
+.tag_mid {
+  color: #0d2536;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.tag_dark {
+  color: #eaf6ff;
+  background: rgba(4, 88, 152, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* After landing, each tag keeps a very small idle bob so the row never
+   reads as completely static — echoes the "kept moving" feel used on
+   the certificate icons. */
+@keyframes tagFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.name {
+  font-family: 'Oswald', var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 1.05;
+  color: #ffffff;
+  white-space: nowrap;
+  /* Two tight layers hugging the letterforms themselves — no separate
+     blurred shape floating behind the whole text block. */
+  text-shadow: 0 2px 6px rgba(10, 26, 46, 0.55), 0 10px 26px rgba(10, 26, 46, 0.35);
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 420px;
+  text-shadow: 0 1px 4px rgba(10, 26, 46, 0.5), 0 6px 18px rgba(10, 26, 46, 0.3);
+}
+
+/* 5. Scroll Hint */
+.scrollHint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  /* Dark navy instead of white — the hint sits over the near-white bottom
+     of the hero gradient, where a white/light icon was nearly invisible. */
+  color: rgba(13, 37, 54, 0.65);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.mouseIndicator {
+  width: 24px;
+  height: 36px;
+  border: 2px solid rgba(13, 37, 54, 0.5);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.mouseWheel {
+  width: 4px;
+  height: 8px;
+  background-color: var(--ice-cyan);
+  border-radius: 2px;
+  animation: wheelScroll 1.5s ease-in-out infinite;
+}
+
+@keyframes wheelScroll {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+@media (max-width: 780px) {
+  .content {
+    padding: 0 20px 6vh;
+  }
+  .name {
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
+  }
+}
+
+@media (max-width: 420px) {
+  /* Below this, even the smaller clamp size can get tight for some
+     devices — allow the name to wrap as a safety net instead of clipping. */
+  .name {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mouseWheel { animation: none; }
+  .tag {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .caret {
+    animation: none;
+    opacity: 1;
+  }
+}

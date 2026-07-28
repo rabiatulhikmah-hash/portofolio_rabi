@@ -1,0 +1,65 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-deep);
+  transition: opacity 0.4s ease;
+}
+
+.fadeOut {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.typed {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  letter-spacing: 0.3em;
+  color: var(--frost);
+  min-height: 1.4em;
+  white-space: nowrap;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--pink);
+  animation: blink 0.8s step-end infinite;
+}
+
+.progressTrack {
+  width: 180px;
+  height: 2px;
+  background: var(--glass-border);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ice-cyan), var(--pink));
+  animation: fillBar 2.4s ease-out forwards;
+}
+
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}

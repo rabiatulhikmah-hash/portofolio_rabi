@@ -1,0 +1,264 @@
+.certificates {
+  padding: 120px 0;
+  background: var(--bg-navy);
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ice-cyan);
+  margin-bottom: 16px;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  color: var(--frost);
+  max-width: 32ch;
+}
+
+.empty {
+  margin-top: 32px;
+  color: var(--ice);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--ice);
+  opacity: 0.75;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+/* ---- infinite one-by-one belt ---- */
+.marqueeWrap {
+  position: relative;
+  margin-top: 48px;
+  /* full screen width gradient mask to fade out edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 4px 16px;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.marqueeTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.marqueeTrack:active {
+  cursor: grabbing;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(260px, 35vw, 420px);
+  aspect-ratio: 1.41 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+  /* Reset — .card is now a <button> (for the lightbox click) instead of
+     an <a>, so browser default button chrome needs zeroing out here. */
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: block;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ice-cyan);
+  outline-offset: 2px;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ice-cyan);
+  box-shadow: 0 16px 32px -18px rgba(16, 28, 40, 0.22);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 28px 16px 12px;
+  background: linear-gradient(0deg, rgba(16, 28, 40, 0.82), transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover .caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.captionTitle {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.captionMeta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---- placeholder shown until a real certificate image is added ---- */
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ice-cyan), var(--pink));
+}
+
+/* Icon terus "hidup" — mengambang pelan + cincin denyut halus di belakangnya,
+   biar placeholder nggak keliatan diam/statis. */
+.placeholderIconRing {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 2px;
+}
+
+.placeholderIconRing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  animation: iconPulseRing 2.6s ease-out infinite;
+}
+
+.placeholderIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(2px);
+  animation: iconFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-4deg); }
+}
+
+@keyframes iconPulseRing {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+.placeholderTitle {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.placeholderTrack {
+  font-size: 0.78rem;
+  opacity: 0.9;
+  max-width: 30ch;
+}
+
+.placeholderDate {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  opacity: 0.85;
+}
+
+/* ---- mobile ---- */
+@media (max-width: 640px) {
+  .certificates {
+    padding: 80px 0;
+  }
+  
+  .marqueeWrap {
+    margin-top: 36px;
+  }
+
+  .card {
+    width: 74vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ice-cyan) transparent;
+  }
+
+  .marqueeTrack::-webkit-scrollbar {
+    display: block;
+    height: 7px;
+  }
+
+  .marqueeTrack::-webkit-scrollbar-thumb {
+    background: var(--ice-cyan);
+    border-radius: 999px;
+  }
+
+  .caption {
+    opacity: 1;
+    transform: none;
+  }
+
+  .placeholderIcon,
+  .placeholderIconRing::before {
+    animation: none;
+  }
+}
