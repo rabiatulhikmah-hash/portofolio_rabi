@@ -8,16 +8,16 @@ import styles from './Certificates.module.css';
 // `onOpen` is called with the certificate's own data when a real
 // (non-placeholder) card is clicked, so the parent can show it enlarged
 // in a lightbox instead of navigating to a new tab.
-export default function CertificateCard({ title, track, dateLabel, icon, image, hidden, onOpen }) {
-  const alt = `Sertifikat ${title} — ${track}`;
+export default function CertificateCard({ title, track, dateLabel, icon, image, hidden, onOpen, credentialId, verificationUrl }) {
+  const alt = `Certificate: ${title} — ${track}`;
 
   if (image) {
     return (
       <button
         type="button"
         className={styles.card}
-        onClick={() => onOpen?.({ title, track, dateLabel, image })}
-        aria-label={hidden ? undefined : `${alt}, lihat gambar penuh`}
+        onClick={() => onOpen?.({ title, track, dateLabel, image, credentialId, verificationUrl })}
+        aria-label={hidden ? undefined : `${alt}, view full certificate`}
         aria-hidden={hidden || undefined}
         tabIndex={hidden ? -1 : undefined}
       >

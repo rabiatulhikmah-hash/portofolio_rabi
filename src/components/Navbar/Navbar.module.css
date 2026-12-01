@@ -1,133 +1,361 @@
-@import url('https://fonts.googleapis.com/css2?family=Yellowtail&display=swap');
-
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
-  transition: background 0.4s ease, border-color 0.4s ease;
+  z-index: 800;
+  padding: max(14px, env(safe-area-inset-top, 0px)) 0 14px;
+  background: transparent;
+  pointer-events: none;
+  transition: padding 0.35s ease;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -16px 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(244, 249, 255, 0.46) 66%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+  transition: opacity 0.35s ease;
+}
+
+.scrolled {
+  padding: max(12px, env(safe-area-inset-top, 0px)) 0 12px;
+}
+
+.scrolled::before {
+  opacity: 1;
 }
 
 .inner {
-  position: relative;
-  max-width: 1100px;
+  max-width: var(--max-w);
   margin: 0 auto;
-  padding: 16px 24px;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  position: relative;
 }
 
 .brand {
-  font-family: 'Oswald', var(--font-display);
-  font-size: 1.7rem;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: color 0.4s ease;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--frost);
+  pointer-events: auto;
+  transition: color 0.25s ease;
+}
+
+.brand:hover {
+  color: var(--sky-deep);
+}
+
+.brandName {
+  letter-spacing: 0.05em;
+}
+
+/* Center Desktop Pill (3 Items: Home, About, Works) */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
 }
 
 .links {
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--ui-tray-bg);
+  border: 1px solid var(--ui-tray-border);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+  box-shadow: var(--ui-tray-shadow);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .link {
-  background: none;
-  border: none;
-  padding: 8px 14px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
   border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
-  transition: color 0.3s ease, background 0.3s ease;
+  border: 1px solid transparent;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ice);
+  transition:
+    color 0.22s ease,
+    background 0.25s ease,
+    border-color 0.22s ease,
+    box-shadow 0.25s ease,
+    transform 0.22s var(--ease-out-expo);
+}
+
+.link::before,
+.ctaPill::before,
+.hamburger::before,
+.mobileLink::before {
+  content: '';
+  position: absolute;
+  inset: 1px 4px auto 4px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: var(--ui-sheen-opacity);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.25s ease;
+}
+
+.link > *,
+.ctaPill > *,
+.hamburger > *,
+.mobileLink > * {
+  position: relative;
+  z-index: 1;
 }
 
 .link:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.14);
+  color: var(--ui-neutral-color);
+  background: var(--ui-neutral-bg-hover);
+  border-color: var(--ui-neutral-border);
+  box-shadow: var(--ui-neutral-shadow);
+  transform: translateY(-1px);
+}
+
+.link:active {
+  transform: translateY(var(--ui-press-y)) scale(var(--ui-press-scale));
+  box-shadow: var(--ui-neutral-shadow-active);
 }
 
 .active {
-  color: var(--pink);
-  font-weight: 600;
+  color: var(--ui-active-color);
+  background: var(--ui-active-bg);
+  border-color: var(--ui-active-border);
+  box-shadow: var(--ui-active-shadow);
+}
+
+.active:hover {
+  color: var(--ui-active-color);
+  background: var(--ui-active-bg-hover);
+  border-color: var(--ui-active-border);
+  box-shadow: var(--ui-active-shadow);
+  transform: translateY(-1px);
+}
+
+/* Far Right Actions: Let's Talk CTA */
+.rightActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.ctaPill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-primary-color);
+  background: var(--ui-primary-bg);
+  border: 1px solid var(--ui-primary-border);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+  box-shadow: var(--ui-primary-shadow);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.22s ease,
+    box-shadow 0.25s ease,
+    transform 0.22s var(--ease-out-expo);
+}
+
+.ctaPill:hover {
+  background: var(--ui-primary-bg-hover);
+  border-color: var(--ui-primary-border);
+  color: var(--ui-primary-color);
+  box-shadow: var(--ui-primary-shadow-hover);
+  transform: translateY(var(--ui-hover-y));
+}
+
+.ctaPill:active {
+  transform: translateY(var(--ui-press-y)) scale(var(--ui-press-scale));
+  box-shadow: var(--ui-primary-shadow-active);
+}
+
+.ctaPillActive,
+.ctaPillActive:hover {
+  background: var(--ui-active-bg);
+  border-color: var(--ui-active-border);
+  color: var(--ui-active-color);
+  box-shadow: var(--ui-active-shadow);
 }
 
 .hamburger {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: none;
   align-items: center;
   justify-content: center;
-  background: none;
-  border: none;
-  color: #ffffff;
-  padding: 6px;
-  border-radius: 8px;
-  transition: color 0.4s ease;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid var(--ui-neutral-border);
+  background: var(--ui-neutral-bg);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+  box-shadow: var(--ui-neutral-shadow);
+  color: var(--ui-neutral-color);
+  transition: transform 0.2s var(--ease-out-expo), box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .hamburger:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--ui-neutral-bg-hover);
+  box-shadow: var(--ui-neutral-shadow-hover);
+  transform: translateY(-1px);
 }
 
-/* Once the page has scrolled even a little, the bar gets a frosted white
-   background — this keeps text legible whether it's still sitting over the
-   dark hero or over the light body further down. */
-.scrolled {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--glass-border);
+.hamburger:active {
+  transform: translateY(var(--ui-press-y)) scale(var(--ui-press-scale));
+  box-shadow: var(--ui-neutral-shadow-active);
 }
 
-.scrolled .brand { color: var(--pink); }
-.scrolled .link { color: var(--ice); }
-.scrolled .link:hover { color: var(--frost); background: var(--glass-bg); }
-.scrolled .link.active { color: var(--pink); }
-.scrolled .hamburger { color: var(--frost); }
-.scrolled .hamburger:hover { background: var(--glass-bg); }
+/* Mobile Slide-Down Drawer */
+.mobileNav {
+  display: none;
+}
 
-@media (max-width: 780px) {
+@media (max-width: 1024px) and (min-width: 841px) {
+  .link {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+
+  .ctaPill {
+    padding: 9px 18px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 840px) {
+  .desktopNav {
+    display: none;
+  }
+
   .hamburger {
-    display: flex;
+    display: inline-flex;
+    width: max(40px, var(--target-size));
+    height: max(40px, var(--target-size));
   }
 
-  .links {
+  .ctaPill {
+    display: none;
+  }
+
+  .mobileNav {
+    display: block;
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    pointer-events: auto;
+    top: calc(100% + 8px);
+    left: max(var(--gutter), env(safe-area-inset-left, 0px));
+    right: max(var(--gutter), env(safe-area-inset-right, 0px));
+    border-radius: 22px;
+    padding: 12px;
+    background: var(--ui-card-bg);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid var(--ui-card-border);
+    box-shadow: var(--ui-card-shadow);
+  }
+
+  .mobileLinks {
+    display: flex;
     flex-direction: column;
-    gap: 0;
-    background: var(--bg-deep);
-    border-bottom: 1px solid var(--glass-border);
-    max-height: 0;
+    gap: 6px;
+  }
+
+  .mobileLink {
+    position: relative;
     overflow: hidden;
-    transition: max-height 0.35s ease;
-  }
-
-  .linksOpen {
-    max-height: 320px;
-  }
-
-  /* The dropdown panel is always solid white regardless of navbar scroll
-     state, so its links always need the dark (on-light) color scheme. */
-  .links .link {
-    color: var(--ice);
+    isolation: isolate;
     width: 100%;
+    min-block-size: var(--target-size);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: var(--font-condensed);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ui-neutral-color);
     text-align: left;
-    border-radius: 0;
-    padding: 14px 24px;
+    transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
   }
 
-  .links .link:hover {
-    color: var(--frost);
-    background: var(--glass-bg);
+  .mobileLink:hover {
+    color: var(--ui-neutral-color);
+    background: var(--ui-neutral-bg-hover);
+    border-color: var(--ui-neutral-border);
+    box-shadow: var(--ui-neutral-shadow);
   }
 
-  .links .link.active {
-    color: var(--pink);
+  .mobileLink.active {
+    color: var(--ui-active-color);
+    background: var(--ui-active-bg);
+    border-color: var(--ui-active-border);
+    box-shadow: var(--ui-active-shadow);
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mobileNav {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
   }
 }

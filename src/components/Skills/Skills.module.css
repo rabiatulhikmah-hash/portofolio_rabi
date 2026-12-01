@@ -1,175 +1,367 @@
 .skills {
   position: relative;
-  padding: 120px 24px;
-  background: var(--bg-navy);
+  padding: clamp(52px, 7.5vh, 84px) 0;
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--glass-border);
   overflow: hidden;
-}
-
-/* soft ambient glow behind the grid, echoing the site's ice/frost accents */
-.glow {
-  position: absolute;
-  inset: -15% -10%;
-  background:
-    radial-gradient(480px circle at 12% 15%, rgba(14, 138, 166, 0.10), transparent 60%),
-    radial-gradient(420px circle at 88% 80%, rgba(255, 61, 138, 0.08), transparent 60%);
-  pointer-events: none;
 }
 
 .container {
   position: relative;
-  max-width: 1100px;
+  max-width: var(--max-w);
   margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.25em;
+.sectionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--glass-border);
+  flex-wrap: wrap;
+}
+
+.figCaption {
+  font-family: var(--font-condensed);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ice-cyan);
-  margin-bottom: 16px;
+  color: var(--ice-muted);
 }
 
-.heading {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-  color: var(--frost);
-}
-
-.subheading {
-  margin-top: 14px;
-  max-width: 50ch;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--ice);
-}
-
-/* ---- marquees ---- */
-
-.marqueeContainer {
-  margin-top: 48px;
+/* ==========================================================================
+   COMPACT TYPOGRAPHIC TITLE STAGE — Minimalist White + Sky Blue Watermark
+   ========================================================================== */
+.karolTitleStage {
+  padding: clamp(22px, 3.5vh, 34px) 0 clamp(14px, 2.2vh, 22px);
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  /* fade out the edges */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  align-items: center;
+  text-align: center;
+}
+
+.karolPrimaryHeading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 1.15rem + 2.8vw, 3.3rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--frost);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.karolGhostHeading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 1rem + 2.4vw, 2.85rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: rgba(59, 155, 255, 0.15);
+  margin-top: -0.14em;
+  margin-bottom: 18px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.karolPillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--ui-tray-bg);
+  border: 1px solid var(--ui-tray-border);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+  box-shadow: var(--ui-tray-shadow);
+}
+
+.karolPillBtn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-neutral-border);
+  background: var(--ui-neutral-bg);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+  box-shadow: var(--ui-neutral-shadow);
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-neutral-color);
+  touch-action: manipulation;
+  transition:
+    background 0.25s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.25s ease,
+    transform 0.22s var(--ease-out-expo);
+}
+
+.karolPillBtn::before,
+.pausePillBtn::before {
+  content: '';
+  position: absolute;
+  inset: 1px 5px auto 5px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: var(--ui-sheen-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.karolPillBtn > *,
+.pausePillBtn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.karolPillBtn:hover {
+  border-color: var(--ui-neutral-border);
+  background: var(--ui-neutral-bg-hover);
+  color: var(--ui-neutral-color);
+  box-shadow: var(--ui-neutral-shadow-hover);
+  transform: translateY(var(--ui-hover-y));
+}
+
+.karolPillBtn:active {
+  transform: translateY(var(--ui-press-y)) scale(var(--ui-press-scale));
+  box-shadow: var(--ui-neutral-shadow-active);
+}
+
+.karolPillBtnActive,
+.karolPillBtnActive:hover {
+  background: var(--ui-active-bg);
+  border-color: var(--ui-active-border);
+  color: var(--ui-active-color);
+  box-shadow: var(--ui-active-shadow);
+}
+
+.pausePillBtn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-accent-color);
+  border: 1px solid var(--ui-accent-border);
+  background: var(--ui-accent-bg);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+  box-shadow: var(--ui-accent-shadow);
+  touch-action: manipulation;
+  transition:
+    background 0.25s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.25s ease,
+    transform 0.22s var(--ease-out-expo);
+}
+
+.pausePillBtn:hover {
+  background: var(--ui-accent-bg-hover);
+  border-color: var(--ui-primary-border);
+  color: var(--ui-accent-color);
+  transform: translateY(var(--ui-hover-y));
+  box-shadow: var(--ui-primary-shadow);
+}
+
+.pausePillBtn:active {
+  transform: translateY(var(--ui-press-y)) scale(var(--ui-press-scale));
+  box-shadow: var(--ui-neutral-shadow-active);
+}
+
+@media (max-width: 1040px) {
+  .tile {
+    width: 90px;
+  }
+}
+
+@media (max-width: 720px) {
+  .filterPills {
+    border-radius: 22px;
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .karolPillBtn {
+    padding: 7px 12px;
+    font-size: 0.7rem;
+    min-block-size: var(--target-size);
+  }
+
+  .pausePillBtn {
+    padding: 8px 14px;
+    font-size: 0.7rem;
+    min-block-size: var(--target-size);
+  }
+
+  .tile {
+    width: 84px;
+    padding: 9px 6px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tile {
+    width: 78px;
+    padding: 8px 5px 7px;
+    border-radius: 14px;
+  }
+
+  .tileLabel {
+    font-size: 0.64rem;
+  }
+}
+
+/* Compact Dual Marquees with ample vertical padding so hover glows never clip */
+.marqueeContainer {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .marqueeRow {
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   display: flex;
+  padding: 28px 0;
+}
+
+.marqueeRow + .marqueeRow {
+  margin-top: -28px;
 }
 
 .marqueeTrack {
   display: flex;
-  gap: 20px;
+  gap: 10px;
   width: max-content;
-  /* Pause animation on hover */
 }
 
-.marqueeRow:hover .marqueeTrack {
+.marqueeRow:hover .marqueeTrack,
+.marqueePaused .marqueeTrack {
   animation-play-state: paused;
 }
 
-.moveLeft {
-  animation: slideLeft 40s linear infinite;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .moveLeft {
+    animation: slideLeft 44s linear infinite;
+  }
 
-.moveRight {
-  /* Starting shifted left so it can move right seamlessly */
-  transform: translateX(-50%);
-  animation: slideRight 40s linear infinite;
+  .moveRight {
+    transform: translateX(-50%);
+    animation: slideRight 44s linear infinite;
+  }
 }
 
 @keyframes slideLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-50% - 10px)); } /* -10px accounts for half the gap */
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 5px));
+  }
 }
 
 @keyframes slideRight {
-  0% { transform: translateX(calc(-50% - 10px)); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(calc(-50% - 5px));
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
-/* ---- individual tile overrides for marquee ---- */
-
+/* Tactile Sculpted Tile (Clay or Liquid Glass) with Multi-Color Hover Glows */
 .tile {
-  padding: 20px 12px 16px;
+  position: relative;
+  padding: 12px 8px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(6px);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  width: 120px;
+  gap: 6px;
+  border-radius: 18px;
+  border: 1px solid var(--ui-card-border);
+  background: var(--ui-card-bg);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+  box-shadow: var(--ui-card-shadow);
+  width: 98px;
   flex-shrink: 0;
+  transition:
+    transform 0.25s var(--ease-out-expo),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
 }
 
 .tile:hover {
-  transform: translateY(-6px) scale(1.04);
-  border-color: var(--ice-cyan);
-  box-shadow: 0 16px 32px rgba(14, 138, 166, 0.16);
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.9);
+  background: color-mix(in srgb, var(--brand-color, var(--sky)) 7%, rgba(255, 255, 255, 0.95));
+  box-shadow:
+    0 10px 22px -4px color-mix(in srgb, var(--brand-color, var(--sky)) 30%, transparent),
+    0 0 18px color-mix(in srgb, var(--brand-color, var(--sky)) 16%, transparent);
+}
+
+.tile:hover .tileIcon {
+  color: var(--brand-color, var(--frost));
 }
 
 .tileIcon {
-  width: 36px;
-  height: 36px;
+  width: 21px;
+  height: 21px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ice);
+  color: var(--frost);
 }
 
 .tileIcon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: grayscale(1) opacity(0.55);
-  transition: filter 0.35s ease;
-}
-
-.tile:hover .tileIcon img {
-  filter: grayscale(0) opacity(1);
 }
 
 .tileLabel {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.01em;
-  color: var(--ice);
+  font-family: var(--font-condensed);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--frost);
   text-align: center;
   white-space: nowrap;
-  transition: color 0.3s ease;
-}
-
-.tile:hover .tileLabel {
-  color: var(--frost);
-}
-
-@media (max-width: 640px) {
-  .tile {
-    width: 100px;
-    padding: 16px 8px 12px;
-  }
-  .tileIcon {
-    width: 30px;
-    height: 30px;
-  }
-  .tileLabel {
-    font-size: 0.66rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .moveLeft, .moveRight {
-    animation: none !important;
-    transform: none !important;
-    overflow-x: auto;
-    width: 100%;
-  }
 }

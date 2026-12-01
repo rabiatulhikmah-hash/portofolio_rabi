@@ -1,0 +1,505 @@
+/* ==========================================================================
+   EXPERIENCE SCHEDULE STAGE — Karol Ortyl Schedule Concept + Claymorphism
+   Airy Sky-Mist Gradient Canvas, Secondary 20-Dot Rail & Cursor-Swarm Motifs
+   ========================================================================== */
+.scheduleStage {
+  position: relative;
+  overflow: clip;
+  border-radius: 28px;
+  padding: clamp(22px, 4vw, 44px);
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    #FFFFFF 0%,
+    #EFF6FF 54%,
+    #E6F1FF 100%
+  );
+  border: 1px solid var(--ui-card-border);
+  box-shadow: var(--ui-card-shadow);
+}
+
+/* Decorative Floating Cursor Arrows (strictly aria-hidden, compositor only) */
+.swarmLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.swarmCursor {
+  position: absolute;
+  opacity: 0.48;
+  will-change: transform;
+  filter: drop-shadow(0 6px 12px rgba(29, 117, 216, 0.16));
+}
+
+/* Top Utility Bar: Filter Pills + Secondary Dotted Bar */
+.stageHeader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.filterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: max(var(--target-size), 38px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--ui-neutral-bg);
+  border: 1px solid var(--ui-neutral-border);
+  box-shadow: var(--ui-neutral-shadow);
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ui-neutral-color);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.filterPill:hover {
+  background: var(--ui-neutral-bg-hover);
+  box-shadow: var(--ui-neutral-shadow-hover);
+}
+
+.filterPill:focus-visible {
+  outline: 2px solid var(--sky-deep);
+  outline-offset: 3px;
+}
+
+.filterPillActive {
+  background: var(--ui-active-bg);
+  border-color: var(--ui-active-border);
+  color: var(--ui-active-color);
+  box-shadow: var(--ui-active-shadow);
+}
+
+.filterPillActive:hover {
+  background: var(--ui-active-bg-hover);
+}
+
+.filterCount {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.78;
+}
+
+/* Karol Ortyl Secondary 20-Dot Progress Strip */
+.secondaryDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(152, 188, 238, 0.42);
+}
+
+.dotItem {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(59, 155, 255, 0.24);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.dotItemLit {
+  background: var(--sky-deep);
+}
+
+/* Schedule Rows List */
+.scheduleList {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scheduleRow {
+  display: grid;
+  grid-template-columns: minmax(175px, 0.34fr) minmax(0, 1fr) minmax(195px, 0.36fr);
+  gap: clamp(16px, 3vw, 32px);
+  align-items: start;
+  padding: clamp(22px, 3vw, 28px) clamp(8px, 1.4vw, 16px);
+  border-bottom: 1px solid var(--glass-border);
+  border-radius: 18px;
+  transition: background 0.22s ease;
+}
+
+.scheduleRow:last-child {
+  border-bottom: none;
+}
+
+.scheduleRow:hover {
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.rowOngoing {
+  background: rgba(255, 255, 255, 0.48);
+}
+
+/* Column 1: Date Stamp & Location */
+.dateCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.rowIndex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sky-deep);
+  letter-spacing: 0.08em;
+}
+
+.dateStampWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dateText {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--frost);
+  letter-spacing: -0.01em;
+}
+
+.locationText {
+  font-size: 0.82rem;
+  color: var(--ice-muted);
+  line-height: 1.4;
+}
+
+.liveDot {
+  flex-shrink: 0;
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background: #67C91E;
+  box-shadow: 0 0 0 3px rgba(144, 230, 55, 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .liveDot {
+    animation: livePulse 2.1s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  }
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(144, 230, 55, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(144, 230, 55, 0.42);
+  }
+}
+
+.doneMark {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(59, 155, 255, 0.14);
+  color: var(--sky-deep);
+}
+
+/* Column 2: Logo, Title, Org Link, Summary & Expand */
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.roleHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatarWrap {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(152, 188, 238, 0.56);
+  box-shadow: 0 6px 14px -8px rgba(56, 128, 218, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.monogramAvatar {
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sky-deep);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.roleTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 0.94rem + 0.55vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--frost);
+}
+
+.orgRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.orgLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--sky-deep);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.orgLink:hover {
+  color: var(--frost);
+  border-bottom-color: var(--sky-deep);
+}
+
+.orgLink:focus-visible {
+  outline: 2px solid var(--sky-deep);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.orgName {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ice);
+}
+
+.leadSummary {
+  margin: 2px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ice);
+  text-wrap: pretty;
+}
+
+.expandedDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(59, 155, 255, 0.26);
+}
+
+.extraHighlight {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ice);
+}
+
+.skillsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skillTag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(152, 188, 238, 0.46);
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clay-neutral-text);
+}
+
+.rowFooterAction {
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.expandBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--target-size);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(152, 188, 238, 0.45);
+  background: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--frost);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.expandBtn:hover {
+  background: var(--ui-active-bg);
+  border-color: var(--ui-active-border);
+  color: var(--ui-active-color);
+}
+
+.expandBtn:focus-visible {
+  outline: 2px solid var(--sky-deep);
+  outline-offset: 2px;
+}
+
+.cursorArrowGlyph {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Column 3: Category & Status Pill */
+.metaCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+  padding-top: 2px;
+}
+
+.categoryTag {
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ice-muted);
+}
+
+.statusPillLive {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ui-accent-bg);
+  border: 1px solid var(--ui-accent-border);
+  box-shadow: var(--ui-accent-shadow);
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-accent-color);
+}
+
+.statusPillDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(152, 188, 238, 0.5);
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+
+/* Responsive Breakpoints: Tablet & Mobile */
+@media (max-width: 900px) {
+  .scheduleRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .dateCol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+
+  .metaCol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .scheduleStage {
+    border-radius: 22px;
+    padding: 18px 14px;
+  }
+
+  .secondaryDots {
+    display: none;
+  }
+
+  .swarmLayer {
+    opacity: 0.45;
+  }
+}

@@ -1,104 +1,161 @@
 // ─────────────────────────────────────────────────────────────────
-// HOW TO ADD A LOGO TO A TIMELINE ENTRY
-//
-// Each card shows a small 40×40 logo badge (e.g. a university or
-// company logo) — not a big photo — next to the date/status badges.
-//
-// 1. Drop your logo file into src/assets/journey/
-//    (e.g. src/assets/journey/mulawarman.png)
-//
-// 2. Import it at the top of this file:
-//      import mulawarmanLogo from '../assets/journey/mulawarman.png';
-//      import mulawarmanLogo from '../assets/journey/mulawarman.png';
-//      import mulawarmanLogo from '../assets/journey/mulawarman.png';
-//      import mulawarmanLogo from '../assets/journey/mulawarman.png';
-//      import mulawarmanLogo from '../assets/journey/mulawarman.png';
-//
-// 3. Set it on the matching entry below:
-//      image: mulawarmanLogo,
-//
-// Until `image` is set, the badge automatically shows the entry's icon
-// instead — nothing breaks if you leave it empty. Square logos (1:1),
-// ideally PNG with a transparent or white background, look best since
-// the badge uses object-fit: contain (the whole logo stays visible,
-// nothing gets cropped).
+// EXPERIENCE & EDUCATION MILESTONES
+// Academic credentials, industry internships, and engineering cohorts
 // ─────────────────────────────────────────────────────────────────
 
 import mulawarmanLogo from '../assets/journey/mulawarman.png';
 import inforsaLogo from '../assets/journey/inforsa.png';
 import codingcampLogo from '../assets/journey/codingcamp.jpg';
 import asalabLogo from '../assets/journey/aslab.jpg';
-import asahLogo from "../assets/journey/asah.jpg"
+import asahLogo from '../assets/journey/asah.jpg';
+import barqunLogo from '../assets/journey/barqun.png';
+
 export const experience = [
   {
-    id: 'mulawarman',
-    type: 'education',
-    icon: 'graduation-cap',
-    title: 'Bachelor of Information Systems',
-    org: 'Universitas Mulawarman',
-    dateLabel: 'Aug 2024 — Present',
-    status: 'ongoing',
-    bullets: [
-      'Full-time coursework in full-stack development and software engineering fundamentals, alongside the industry programs and roles below.',
-    ],
-    image: mulawarmanLogo,
-    imageAlt: 'Rabiatul at Universitas Mulawarman',
-  },
-  {
-    id: 'psd-staff',
-    type: 'experience',
+    id: 'barqun-intern',
+    type: 'internship',
+    category: 'INDUSTRY INTERNSHIP // SOFTWARE HOUSE',
     icon: 'briefcase',
-    title: 'Staff — Professional Skill Development (PSD)',
-    org: 'INFORSA',
-    dateLabel: 'Feb 2025 — Dec 2025',
-    status: 'completed',
-    bullets: [
-      'Contributed to study clubs covering UI/UX',
-      'Coordinated the I-TECH event as committee lead',
+    title: 'Software Engineer & Web Developer Intern',
+    org: 'PT Barqun Digital Teknologi',
+    url: 'https://barqun.com/',
+    location: 'Samarinda, East Kalimantan',
+    dateLabel: 'Aug 2026 — Dec 2026',
+    status: 'ongoing',
+    statusLabel: 'In Progress',
+    monogram: 'BDT',
+    highlights: [
+      'Engineered commercial web features and enterprise system modules aligned with client requirements.',
+      'Designed RESTful API integrations, relational database schemas, and standardized responsive UI systems.',
     ],
-    image: inforsaLogo,
-    imageAlt: 'Rabiatul at an INFORSA PSD event',
+    skills: ['Web Development', 'Software Engineering', 'REST APIs', 'System Architecture', 'Database Design'],
+    image: barqunLogo,
+    imageAlt: 'PT Barqun Digital Teknologi — IT Consulting & Software House',
   },
   {
-    id: 'teaching-assistant',
+    id: 'lab-assistant-db',
     type: 'experience',
-    icon: 'users',
-    title: 'Teaching Assistant',
-    org: 'Introduction to Information Technology',
-    dateLabel: 'Aug 2025 — Dec 2025',
-    status: 'completed',
-    bullets: [
-      'Assisted students in understanding fundamental IT concepts through guided lab sessions',
+    category: 'ACADEMIC // LABORATORY ASSISTANT',
+    icon: 'database',
+    title: 'Laboratory Assistant — Database Systems',
+    org: 'Information Systems Laboratory, Universitas Mulawarman',
+    url: 'https://praktisi-unmul.web.id/',
+    location: 'Samarinda, East Kalimantan',
+    dateLabel: 'Aug 2026 — Dec 2026',
+    status: 'ongoing',
+    statusLabel: 'In Progress',
+    monogram: 'DB',
+    highlights: [
+      'Guide students through SQL, relational database design, and hands-on database implementation during practicum sessions.',
+      'Review assignments, quizzes, and final projects, providing feedback on database design and SQL queries.',
     ],
+    skills: ['SQL', 'Relational Database Design', 'Database Implementation', 'Practicum Mentorship', 'Query Review'],
     image: asalabLogo,
-    imageAlt: 'Rabiatul assisting a lab session',
-  },
-  {
-    id: 'coding-camp-dbs',
-    type: 'education',
-    icon: 'code-2',
-    title: 'Coding Camp powered by DBS Foundation',
-    org: 'Data Science & Machine Learning Track',
-    dateLabel: 'Jan 2026 — Jul 2026',
-    status: 'completed',
-    bullets: [
-      'Completed the full Data Science & Machine Learning track curriculum',
-    ],
-    image: codingcampLogo,
-    imageAlt: 'Rabiatul at Coding Camp powered by DBS Foundation',
+    imageAlt: 'Rabiatul assisting a Database Systems lab session at Information Systems Laboratory, Universitas Mulawarman',
   },
   {
     id: 'asah-program',
     type: 'education',
+    category: 'INDUSTRY COHORT // AI & FULL-STACK',
     icon: 'sparkles',
-    title: 'ASAH Program',
-    org: 'AI & Fullstack Web Development Track',
+    title: 'ASAH Program — AI & Fullstack Track',
+    org: 'ASAH by Dicoding & Kemendikbud',
+    url: 'https://www.dicoding.com/',
+    location: 'Indonesia (Remote Intensive)',
     dateLabel: 'Aug 2026 — Present',
     status: 'ongoing',
-    bullets: [
-      'Accepted into the AI & Fullstack Web Development track, deepening full-stack range beyond the Laravel work above.',
+    statusLabel: 'In Progress',
+    monogram: 'ASAH',
+    highlights: [
+      'Intensive digital talent acceleration program focusing on AI integration and full-stack web architecture.',
+      'Mastering modern web stacks, AI-driven interface orchestration, and production CI/CD deployments.',
     ],
+    skills: ['React.js', 'Next.js', 'AI Integration', 'Cloud Deployment', 'Full-Stack Architecture'],
     image: asahLogo,
     imageAlt: 'Rabiatul at the ASAH Program',
+  },
+  {
+    id: 'coding-camp-dbs',
+    type: 'education',
+    category: 'INDUSTRY COHORT // DATA SCIENCE',
+    icon: 'code-2',
+    title: 'Coding Camp powered by DBS Foundation',
+    org: 'DBS Foundation & Dicoding',
+    url: 'https://www.dbs.com/',
+    location: 'Indonesia (Remote Cohort)',
+    dateLabel: 'Jan 2026 — Jul 2026',
+    status: 'completed',
+    statusLabel: 'Completed',
+    monogram: 'DBS',
+    highlights: [
+      'Completed Dicoding rigorous Data Science and Machine Learning curriculum.',
+      'Built data preprocessing pipelines, exploratory analytic dashboards, and predictive Python models.',
+    ],
+    skills: ['Python', 'Data Science', 'Machine Learning', 'Data Preprocessing', 'Statistical Analysis'],
+    image: codingcampLogo,
+    imageAlt: 'Rabiatul at Coding Camp powered by DBS Foundation',
+  },
+  {
+    id: 'teaching-assistant',
+    type: 'experience',
+    category: 'ACADEMIC // TEACHING ASSISTANT',
+    icon: 'users',
+    title: 'Teaching Assistant — Introduction to Information Technology',
+    org: 'Information Systems Laboratory (Praktisi UNMUL)',
+    url: 'https://praktisi-unmul.web.id/',
+    location: 'Samarinda, East Kalimantan',
+    dateLabel: 'Aug 2025 — Dec 2025',
+    status: 'completed',
+    statusLabel: 'Completed',
+    monogram: 'PTI',
+    highlights: [
+      'Guided undergraduate students through fundamental computer science labs, programming logic, and algorithm design.',
+      'Evaluated coding assignments and hosted technical debugging consultation sessions.',
+    ],
+    skills: ['Mentorship', 'Algorithms & Logic', 'Technical Guidance', 'Lab Curriculum', 'Public Speaking'],
+    image: asalabLogo,
+    imageAlt: 'Rabiatul assisting a lab session at Praktisi UNMUL',
+  },
+  {
+    id: 'psd-staff',
+    type: 'experience',
+    category: 'STUDENT ORGANIZATION // LEADERSHIP',
+    icon: 'briefcase',
+    title: 'Human Resource Development (PSD) Member',
+    org: 'INFORSA (Information Systems Student Association)',
+    url: 'https://inforsa.web.id/',
+    location: 'Samarinda, East Kalimantan',
+    dateLabel: 'Feb 2025 — Dec 2025',
+    status: 'completed',
+    statusLabel: 'Completed',
+    monogram: 'INFORSA',
+    highlights: [
+      'Active member of the Human Resource Development (PSD) division at INFORSA, coordinating digital skills study clubs and UI/UX design workshops for students.',
+      'Served as Project Manager for the flagship annual I-TECH technology event, directing committee teams and cross-divisional execution.',
+    ],
+    skills: ['Event Management', 'UI/UX Study Clubs', 'Team Leadership', 'Community Building', 'Coordination'],
+    image: inforsaLogo,
+    imageAlt: 'Rabiatul at an INFORSA PSD event',
+  },
+  {
+    id: 'mulawarman',
+    type: 'education',
+    category: 'HIGHER EDUCATION // UNDERGRADUATE',
+    icon: 'graduation-cap',
+    title: 'B.S. in Information Systems',
+    org: 'Mulawarman University',
+    url: 'https://unmul.ac.id/',
+    location: 'Samarinda, East Kalimantan',
+    dateLabel: 'Aug 2024 — Present',
+    status: 'ongoing',
+    statusLabel: 'In Progress',
+    monogram: 'UNMUL',
+    highlights: [
+      'Specializing in software engineering, database management systems, and enterprise information systems.',
+      'Actively bridging academic theory with production projects, teaching roles, and industry software internships.',
+    ],
+    skills: ['Information Systems', 'Software Engineering', 'Database Management', 'System Analysis', 'IT Governance'],
+    image: mulawarmanLogo,
+    imageAlt: 'Rabiatul at Mulawarman University',
   },
 ];

@@ -1,10 +1,12 @@
 import {
   Snowflake, Sparkles, Code2, Server, Database, Wrench, Layers,
-  Github, Linkedin, Mail, Phone, MapPin, ExternalLink, ArrowRight,
+  Github, Linkedin, Mail, Phone, MapPin, ExternalLink, ArrowRight, ArrowUpRight,
   GraduationCap, Award, ChevronDown, ChevronUp, Menu, X,
   Newspaper, Coffee, Trees, TrendingUp, MonitorSmartphone, Shirt,
   Users, Briefcase, GitBranch, Cloud, Terminal, Boxes,
-  Send, Loader2, CheckCircle2, AlertCircle,
+  Send, Loader2, CheckCircle2, AlertCircle, Palette, Cpu, Globe,
+  Copy, Check, LayoutGrid, List, Wand2, Compass, PenTool, Zap, Calendar,
+  Pause, Play, FileText,
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -22,6 +24,7 @@ const ICON_MAP = {
   'map-pin': MapPin,
   'external-link': ExternalLink,
   'arrow-right': ArrowRight,
+  'arrow-up-right': ArrowUpRight,
   'graduation-cap': GraduationCap,
   award: Award,
   'chevron-down': ChevronDown,
@@ -44,6 +47,21 @@ const ICON_MAP = {
   cloud: Cloud,
   terminal: Terminal,
   boxes: Boxes,
+  palette: Palette,
+  cpu: Cpu,
+  globe: Globe,
+  copy: Copy,
+  check: Check,
+  'layout-grid': LayoutGrid,
+  list: List,
+  'wand-2': Wand2,
+  compass: Compass,
+  'pen-tool': PenTool,
+  zap: Zap,
+  calendar: Calendar,
+  pause: Pause,
+  play: Play,
+  'file-text': FileText,
 };
 
 export default function Icon({ name, size = 20, ...rest }) {

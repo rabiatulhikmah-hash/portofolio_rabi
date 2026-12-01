@@ -1,33 +1,260 @@
 :root {
-  --bg-deep: #FFFFFF;
-  --bg-navy: #F5F7F9;
-  --bg-navy-light: #ECEFF2;
-  --frost: #101C28;        
-  --ice: #2d6491;          
-  --ice-cyan: #0E8AA6;     
-  --pink: #cb2f70;         
-  --pink-light: #ef85af;
-  --violet: #dcd1f4;       /* aksen ungu (glow, cursor) */
-  --glass-border: rgba(16,28,40,0.12);
-  --glass-bg: rgba(16,28,40,0.025);
+  /* Progressive gradient color-space interpolation (modern-web-guidance: visual-effects) */
+  --in-oklab: ;
+  --in-oklch: ;
 
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  /* Primary Pure White Minimalist Canvas (Theme Reference 1) */
+  --bg-deep: #FFFFFF;
+  --bg-navy: #F4F9FF;
+  --bg-navy-light: #E8F3FF;
+  --bg-card: rgba(255, 255, 255, 0.86);
+  --bg-card-solid: #FFFFFF;
+
+  /* Crisp Cool Studio Ink Hierarchy (>4.5:1 WCAG AA contrast on pure white) */
+  --frost: #111827;
+  --ice: #475569;
+  --ice-muted: #5B6B82;
+
+  /* Signature Fresh Sky Blue + Leaf Lime Green + Sakura Pink Palette (Reference 1 & 2) */
+  --sky: #3B9BFF;
+  --sky-deep: #1D75D8;
+  --sky-bright: #9CD5FF;
+  --sky-soft: #EDF6FF;
+  --sky-border: rgba(59, 155, 255, 0.36);
+
+  --leaf: #3D8212;
+  --leaf-mid: #53A81D;
+  --leaf-bright: #90E637;
+  --leaf-soft: #EFFCE4;
+
+  --pink: #D64586;
+  --pink-bright: #FF82B8;
+  --pink-pastel: #FFD4E9;
+  --pink-soft: #FFF0F7;
+
+  /* Legacy accent aliases mapped seamlessly to the new Sky/Pink/Leaf system */
+  --violet: var(--sky);
+  --violet-soft: rgba(59, 155, 255, 0.14);
+  --pink-light: var(--pink-bright);
+  --ice-cyan: var(--sky-deep);
+  --amber: var(--pink);
+  --emerald: var(--leaf);
+
+  /* Crisp Airy Hairlines & Interactive Borders (WCAG 1.4.11 non-text contrast friendly) */
+  --glass-border: rgba(17, 24, 39, 0.11);
+  --glass-border-strong: rgba(17, 24, 39, 0.24);
+  --glass-bg: rgba(59, 155, 255, 0.055);
+
+  /* Typography System: Liquid-Glass Editorial Display + Minimalist Modern Sans */
+  --font-display: 'Funnel Sans', system-ui, -apple-system, sans-serif;
+  --font-glass-serif: 'Bodoni Moda', Georgia, serif;
+  --font-glass-ornate: 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-condensed: 'Barlow Semi Condensed', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+
+  /* Motion Easings */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout & Touch Ergonomics */
+  --max-w: 1320px;
+  --gutter: clamp(16px, 4.5vw, 64px);
+  --target-size: 24px;
 }
 
-* { box-sizing: border-box; }
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+/* ==========================================================================
+   CLAYMORPHISM UI SYSTEM TOKENS
+   ========================================================================== */
+:root {
+  /* === WARNA UTAMA CLAYMORPHISM (UBAH WARNA DI SINI) === */
+  /* 1. Tombol Utama (LET'S TALK, SEND MESSAGE, CTA utama) */
+  --clay-primary-light: #FFF7CC;
+  --clay-primary-dark: #FFE47A;
+  --clay-primary-text: #231F12;
+
+  /* 2. Tab / Navigasi Aktif (HOME, ALL TOOLKIT, tab terpilih) */
+  --clay-active-light: #D6ECFF;
+  --clay-active-dark: #9FD0FF;
+  --clay-active-text: #10243E;
+
+  /* 3. Tombol Aksen (PAUSE REEL, PAUSE, badge NEW & status live) */
+  --clay-accent-light: #DFF8EC;
+  --clay-accent-dark: #B2E9D1;
+  --clay-accent-text: #132B20;
+
+  /* 4. Tombol Netral (filter lain, tombol email, LEFT/RIGHT STACK, BACK) */
+  --clay-neutral-light: #FFFFFF;
+  --clay-neutral-dark: #EAF3FF;
+  --clay-neutral-text: #18263A;
+
+  /* 5. Warna Hover Blush / Pink (hover tombol email & tautan sosial) */
+  --clay-pink-light: #FFEAF3;
+  --clay-pink-dark: #FCC4DE;
+  --clay-pink-text: #2B1722;
+
+  /* 6. Wadah / Tray Pembungkus (Navbar pill & bar filter) */
+  --clay-tray-light: #E6F1FF;
+  --clay-tray-dark: #F2F8FF;
+
+  /* 7. Kartu & Banner (kartu skill, form card, banner bawah) */
+  --clay-card-light: #FFFFFF;
+  --clay-card-dark: #ECF4FF;
+
+  --ui-blur: none;
+  --ui-sheen-opacity: 0;
+  --ui-press-scale: 0.975;
+  --ui-press-y: 1.5px;
+  --ui-hover-y: -2px;
+
+  /* Neutral Clay Pill: cool cloud-white to soft sky-ice matte clay */
+  --ui-neutral-bg: linear-gradient(160deg var(--in-oklab), var(--clay-neutral-light) 0%, var(--clay-neutral-dark) 100%);
+  --ui-neutral-bg-hover: linear-gradient(160deg var(--in-oklab), #FFFFFF 0%, #DCEBFF 100%);
+  --ui-neutral-color: var(--clay-neutral-text);
+  --ui-neutral-border: rgba(152, 188, 238, 0.52);
+  --ui-neutral-shadow:
+    0 9px 20px -10px rgba(72, 122, 198, 0.28),
+    0 3px 8px -3px rgba(72, 122, 198, 0.14),
+    inset 0 2.5px 4px rgba(255, 255, 255, 0.96),
+    inset 0 -4px 7px rgba(126, 170, 232, 0.3);
+  --ui-neutral-shadow-hover:
+    0 13px 26px -10px rgba(72, 122, 198, 0.36),
+    0 4px 10px -3px rgba(72, 122, 198, 0.18),
+    inset 0 3px 5px rgba(255, 255, 255, 0.98),
+    inset 0 -4px 8px rgba(112, 162, 232, 0.36);
+  --ui-neutral-shadow-active:
+    0 2px 6px -2px rgba(72, 122, 198, 0.24),
+    inset 0 3px 7px rgba(104, 148, 214, 0.36),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.85);
+
+  /* Primary CTA Clay Pill: soft lively butter-yellow clay */
+  --ui-primary-bg: linear-gradient(155deg var(--in-oklab), var(--clay-primary-light) 0%, var(--clay-primary-dark) 100%);
+  --ui-primary-bg-hover: linear-gradient(155deg var(--in-oklab), #FFFBE0 0%, #FFD95E 100%);
+  --ui-primary-color: var(--clay-primary-text);
+  --ui-primary-border: rgba(224, 190, 66, 0.68);
+  --ui-primary-shadow:
+    0 12px 26px -10px rgba(198, 158, 36, 0.42),
+    0 4px 10px -4px rgba(176, 138, 24, 0.2),
+    inset 0 3px 5px rgba(255, 253, 240, 0.92),
+    inset 0 -5px 9px rgba(198, 158, 36, 0.34);
+  --ui-primary-shadow-hover:
+    0 16px 30px -10px rgba(198, 158, 36, 0.5),
+    0 6px 12px -4px rgba(176, 138, 24, 0.24),
+    inset 0 3px 6px rgba(255, 254, 244, 0.96),
+    inset 0 -5px 10px rgba(192, 150, 28, 0.4);
+  --ui-primary-shadow-active:
+    0 3px 8px -2px rgba(176, 138, 24, 0.28),
+    inset 0 4px 8px rgba(182, 142, 26, 0.38),
+    inset 0 -1px 3px rgba(255, 252, 236, 0.78);
+
+  /* Active Tab / Selected Clay Pill: fresh soft sky-blue clay */
+  --ui-active-bg: linear-gradient(155deg var(--in-oklab), var(--clay-active-light) 0%, var(--clay-active-dark) 100%);
+  --ui-active-bg-hover: linear-gradient(155deg var(--in-oklab), #E0F1FF 0%, #8AC4FF 100%);
+  --ui-active-color: var(--clay-active-text);
+  --ui-active-border: rgba(98, 164, 240, 0.68);
+  --ui-active-shadow:
+    0 10px 22px -10px rgba(56, 128, 218, 0.44),
+    0 3px 8px -3px rgba(56, 128, 218, 0.22),
+    inset 0 3px 5px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(64, 136, 224, 0.36);
+
+  /* Accent / Mint Clay Pill */
+  --ui-accent-bg: linear-gradient(155deg var(--in-oklab), var(--clay-accent-light) 0%, var(--clay-accent-dark) 100%);
+  --ui-accent-bg-hover: linear-gradient(155deg var(--in-oklab), #FFF7CC 0%, #FFE47A 100%);
+  --ui-accent-color: var(--clay-accent-text);
+  --ui-accent-border: rgba(126, 204, 170, 0.65);
+  --ui-accent-shadow:
+    0 10px 22px -10px rgba(72, 162, 124, 0.38),
+    0 3px 8px -3px rgba(72, 162, 124, 0.18),
+    inset 0 3px 5px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(88, 176, 138, 0.34);
+
+  /* Soft Pink / Blush Clay Pill */
+  --ui-pink-bg: linear-gradient(155deg var(--in-oklab), var(--clay-pink-light) 0%, var(--clay-pink-dark) 100%);
+  --ui-pink-color: var(--clay-pink-text);
+  --ui-pink-border: rgba(232, 158, 190, 0.65);
+  --ui-pink-shadow:
+    0 10px 22px -10px rgba(206, 114, 152, 0.4),
+    inset 0 3px 5px rgba(255, 255, 255, 0.88),
+    inset 0 -4px 8px rgba(204, 118, 156, 0.34);
+
+  /* Recessed Clay Tray, Sculpted Cards & Inputs: cool soft sky-blue mist */
+  --ui-tray-bg: linear-gradient(180deg var(--in-oklab), var(--clay-tray-light) 0%, var(--clay-tray-dark) 100%);
+  --ui-tray-border: rgba(156, 192, 240, 0.56);
+  --ui-tray-shadow:
+    0 10px 26px -14px rgba(72, 122, 198, 0.22),
+    inset 0 2px 6px rgba(124, 166, 226, 0.24),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.92);
+  --ui-card-bg: linear-gradient(160deg var(--in-oklab), var(--clay-card-light) 0%, var(--clay-card-dark) 100%);
+  --ui-card-bg-hover: linear-gradient(160deg var(--in-oklab), #FFFFFF 0%, #E0EEFF 100%);
+  --ui-card-border: rgba(158, 194, 240, 0.52);
+  --ui-card-shadow:
+    0 18px 38px -18px rgba(72, 122, 198, 0.24),
+    0 5px 14px -6px rgba(72, 122, 198, 0.12),
+    inset 0 3px 5px rgba(255, 255, 255, 0.96),
+    inset 0 -5px 10px rgba(132, 174, 232, 0.24);
+  --ui-card-shadow-hover:
+    0 24px 46px -18px rgba(56, 128, 218, 0.32),
+    0 8px 18px -6px rgba(72, 122, 198, 0.16),
+    inset 0 3px 6px rgba(255, 255, 255, 0.98),
+    inset 0 -5px 11px rgba(116, 164, 232, 0.3);
+  --ui-input-bg: #F3F8FF;
+  --ui-input-border: rgba(146, 184, 236, 0.62);
+  --ui-input-shadow:
+    inset 0 3px 7px rgba(104, 148, 214, 0.22),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.94),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  --ui-input-focus-shadow:
+    inset 0 2px 5px rgba(56, 128, 218, 0.22),
+    0 0 0 3px rgba(59, 155, 255, 0.3);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 html {
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(5.25rem + env(safe-area-inset-top, 0px));
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--bg-deep);
+  background-color: var(--bg-deep);
   color: var(--frost);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  position: relative;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: var(--sky);
+  color: #ffffff;
 }
 
 h1, h2, h3, h4, p, figure {
@@ -42,6 +269,9 @@ ul {
 
 button {
   font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
   cursor: pointer;
 }
 
@@ -56,15 +286,37 @@ img, svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ice-cyan);
+  outline: 2px solid var(--sky-deep);
   outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --glass-border: CanvasText;
+    --glass-border-strong: CanvasText;
+    --sky-border: Highlight;
+    --ui-neutral-border: ButtonText;
+    --ui-primary-border: Highlight;
+    --ui-active-border: Highlight;
+    --ui-accent-border: ButtonText;
+    --ui-pink-border: ButtonText;
+    --ui-tray-border: CanvasText;
+    --ui-card-border: CanvasText;
+    --ui-input-border: ButtonText;
+    --ui-neutral-shadow: none;
+    --ui-primary-shadow: none;
+    --ui-active-shadow: none;
+    --ui-accent-shadow: none;
+    --ui-card-shadow: none;
+    --ui-tray-shadow: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

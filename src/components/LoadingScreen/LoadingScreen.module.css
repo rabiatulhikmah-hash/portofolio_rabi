@@ -1,65 +1,83 @@
-.screen {
+﻿.screen {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-deep);
-  transition: opacity 0.4s ease;
+  z-index: 9500;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(68% 54% at 18% 16%, rgba(156, 213, 255, 0.48) 0%, transparent 66%),
+    radial-gradient(52% 48% at 84% 24%, rgba(255, 212, 233, 0.45) 0%, transparent 64%),
+    radial-gradient(50% 42% at 50% 90%, rgba(239, 252, 228, 0.4) 0%, transparent 65%),
+    #FFFFFF;
+  transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s;
+  overflow: hidden;
 }
 
 .fadeOut {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
 .content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  text-align: center;
+  padding: 0 24px;
 }
 
-.typed {
-  font-family: var(--font-mono);
-  font-size: clamp(1.1rem, 4vw, 1.6rem);
-  letter-spacing: 0.3em;
+.eyebrow {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sky-deep);
+  margin-bottom: 16px;
+}
+
+.nameWrap {
+  font-size: clamp(1.9rem, 1.1rem + 4vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
   color: var(--frost);
-  min-height: 1.4em;
-  white-space: nowrap;
 }
 
-.cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 2px;
-  vertical-align: -0.15em;
-  background: var(--pink);
-  animation: blink 0.8s step-end infinite;
+.firstName {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.lastName {
+  font-family: var(--font-glass-ornate);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--sky-deep);
+  padding-right: 0.08em;
 }
 
 .progressTrack {
-  width: 180px;
-  height: 2px;
-  background: var(--glass-border);
+  margin-top: 28px;
+  width: min(280px, 64vw);
+  height: 3px;
+  background: rgba(59, 155, 255, 0.16);
+  position: relative;
   overflow: hidden;
+  border-radius: 999px;
 }
 
 .progressBar {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--ice-cyan), var(--pink));
-  animation: fillBar 2.4s ease-out forwards;
-}
-
-@keyframes fillBar {
-  from { width: 0%; }
-  to { width: 100%; }
-}
-
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    var(--sky) 0%,
+    var(--pink-bright) 55%,
+    var(--leaf-bright) 100%
+  );
+  transform-origin: left center;
+  transition: transform 0.1s linear;
 }

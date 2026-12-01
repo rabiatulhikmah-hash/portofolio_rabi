@@ -15,4 +15,8 @@ export const contact = {
     label: 'github.com/rabiatulhikmah-hash',
     url: 'https://github.com/rabiatulhikmah-hash',
   },
+  cv: {
+    label: 'Curriculum Vitae',
+    url: 'https://drive.google.com/file/d/1XYgX0dtdGkM3_OIU7WIjp8ZhxTYWBt4N/view?usp=sharing',
+  },
 };

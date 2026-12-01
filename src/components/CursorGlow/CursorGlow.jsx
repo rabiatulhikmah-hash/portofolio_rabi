@@ -1,114 +1,141 @@
 import { useEffect, useRef, useState } from 'react';
-import { Snowflake } from 'lucide-react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import styles from './CursorGlow.module.css';
 
-const PARTICLE_COUNT = 30;
-
+// Karol Ortyl-inspired contextual pill cursor follower.
+// Remains invisible during normal browsing (preserving the clean native cursor),
+// and smoothly morphs into a floating action pill (e.g. "OPEN PROJECT +", "CERTIFICATES +")
+// whenever the pointer is over an interactive exhibition stage marked with `data-cursor-pill`.
+// Automatically updates during scroll, pointer moves, or page navigation without needing
+// the user to physically jiggle or move their mouse.
 export default function CursorGlow() {
-  const [enabled, setEnabled] = useState(false);
-  const cursorRef = useRef(null);
-  const particlesRef = useRef([]);
-  const mouse = useRef({ x: -100, y: -100 });
-  const lastDrop = useRef({ x: -100, y: -100 });
-  const particleIdx = useRef(0);
-  const rafId = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+  const [pillLabel, setPillLabel] = useState('');
+  const [pillVariant, setPillVariant] = useState('yellow');
+  const [isPressed, setIsPressed] = useState(false);
+  const [hasFinePointer, setHasFinePointer] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(pointer: fine)').matches
+      : false,
+  );
+
+  const lastPointRef = useRef({ x: -1, y: -1 });
+
+  const mouseX = useMotionValue(-200);
+  const mouseY = useMotionValue(-200);
+
+  const springX = useSpring(mouseX, { stiffness: 360, damping: 28, mass: 0.45 });
+  const springY = useSpring(mouseY, { stiffness: 360, damping: 28, mass: 0.45 });
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    setEnabled(window.matchMedia('(pointer: fine)').matches);
+    const mq = window.matchMedia('(pointer: fine)');
+    const onChange = (e) => setHasFinePointer(e.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!hasFinePointer) return undefined;
 
-    const handleMove = (e) => {
-      mouse.current = { x: e.clientX, y: e.clientY };
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    const updatePillAt = (x, y) => {
+      if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) {
+        setPillLabel('');
+        return;
+      }
+
+      const raw = document.elementFromPoint(x, y);
+      const target = raw instanceof Element ? raw.closest('[data-cursor-pill]') : null;
+
+      if (target) {
+        const label = target.getAttribute('data-cursor-pill') || '';
+        const variant = target.getAttribute('data-cursor-variant') || 'yellow';
+        setPillLabel(label);
+        setPillVariant(variant);
+      } else {
+        setPillLabel('');
       }
     };
 
-    window.addEventListener('mousemove', handleMove);
-    document.body.classList.add(styles.cursorHidden);
-
-    const particles = particlesRef.current;
-    
-    const animate = () => {
-      const dx = mouse.current.x - lastDrop.current.x;
-      const dy = mouse.current.y - lastDrop.current.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      
-      // Drop a frost particle if cursor moved a bit
-      if (dist > 12) {
-        lastDrop.current = { ...mouse.current };
-        const p = particles[particleIdx.current];
-        if (p && p.el) {
-          // Spread them slightly around the cursor
-          const offsetX = (Math.random() - 0.5) * 10;
-          const offsetY = (Math.random() - 0.5) * 10;
-          p.x = mouse.current.x + offsetX;
-          p.y = mouse.current.y + offsetY;
-          p.life = 1;
-          p.scale = Math.random() * 0.6 + 0.4;
-          p.rot = Math.random() * 360;
-          p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg) scale(${p.scale})`;
-          p.el.style.opacity = 1;
-        }
-        particleIdx.current = (particleIdx.current + 1) % PARTICLE_COUNT;
-      }
-
-      // Animate living particles (slowly drifting and fading)
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        const p = particles[i];
-        if (!p || p.life <= 0) continue;
-        
-        p.life -= 0.015; // fade speed
-        p.y += 0.3; // slowly drift down
-        p.rot += 0.5; // slowly rotate
-        
-        if (p.life > 0) {
-           p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg) scale(${p.scale * p.life})`;
-           p.el.style.opacity = p.life;
-        } else {
-           p.el.style.opacity = 0;
-        }
-      }
-
-      rafId.current = requestAnimationFrame(animate);
+    const handlePointerMove = (e) => {
+      lastPointRef.current = { x: e.clientX, y: e.clientY };
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      updatePillAt(e.clientX, e.clientY);
     };
-    
-    rafId.current = requestAnimationFrame(animate);
+
+    // Auto-update cursor badge when scrolling into or out of sections,
+    // without requiring the user to physically move their mouse.
+    let scrollRafId = null;
+    const handleScroll = () => {
+      if (scrollRafId) return;
+      scrollRafId = requestAnimationFrame(() => {
+        scrollRafId = null;
+        const { x, y } = lastPointRef.current;
+        if (x >= 0 && y >= 0) {
+          updatePillAt(x, y);
+        }
+      });
+    };
+
+    const handlePointerDown = () => setIsPressed(true);
+    const handlePointerUp = () => setIsPressed(false);
+    const handleWindowBlur = () => {
+      lastPointRef.current = { x: -1, y: -1 };
+      setPillLabel('');
+    };
+    const handleMouseLeave = () => {
+      lastPointRef.current = { x: -1, y: -1 };
+      setPillLabel('');
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp, { passive: true });
+    window.addEventListener('blur', handleWindowBlur);
+    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('hashchange', handleWindowBlur);
+    window.addEventListener('popstate', handleWindowBlur);
 
     return () => {
-      window.removeEventListener('mousemove', handleMove);
-      if (rafId.current) cancelAnimationFrame(rafId.current);
-      document.body.classList.remove(styles.cursorHidden);
+      if (scrollRafId) cancelAnimationFrame(scrollRafId);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('blur', handleWindowBlur);
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('hashchange', handleWindowBlur);
+      window.removeEventListener('popstate', handleWindowBlur);
     };
-  }, [enabled]);
+  }, [hasFinePointer, mouseX, mouseY]);
 
-  if (!enabled) return null;
+  if (!hasFinePointer) return null;
+
+  const isActive = Boolean(pillLabel);
 
   return (
-    <>
-      <div className={styles.particlesContainer} aria-hidden="true">
-        {Array.from({ length: PARTICLE_COUNT }).map((_, i) => (
-          <div
-            key={i}
-            ref={(el) => {
-              if (el && !particlesRef.current[i]) {
-                particlesRef.current[i] = { el, x: -100, y: -100, life: 0, scale: 1, rot: 0 };
-              }
-            }}
-            className={styles.particle}
-          >
-            <Snowflake size={14} color="#8fd3f4" strokeWidth={2.5} />
-          </div>
-        ))}
-      </div>
-      
-      <div ref={cursorRef} className={styles.mainCursor} aria-hidden="true">
-        <Snowflake size={26} color="#ffffff" className={styles.mainSnowflake} />
-      </div>
-    </>
+    <motion.div
+      className={`${styles.pillCursor} ${styles[pillVariant] || styles.yellow} ${isActive ? styles.pillActive : ''} ${isPressed ? styles.pillPressed : ''}`}
+      style={{
+        x: shouldReduceMotion ? mouseX : springX,
+        y: shouldReduceMotion ? mouseY : springY,
+      }}
+      aria-hidden="true"
+    >
+      <span className={styles.pillText}>{pillLabel}</span>
+      <span className={styles.pillPlus}>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+          <path
+            d="M8 2.25V13.75M2.25 8H13.75"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="square"
+          />
+        </svg>
+      </span>
+    </motion.div>
   );
 }

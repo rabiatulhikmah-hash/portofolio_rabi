@@ -33,19 +33,29 @@ export default function CertificateLightbox({ cert, onClose }) {
       className={styles.overlay}
       role="dialog"
       aria-modal="true"
-      aria-label={`Sertifikat ${cert.title}`}
+      aria-label={`Certificate: ${cert.title}`}
       onClick={onClose}
     >
-      <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Tutup">
+      <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
         <Icon name="x" size={22} />
       </button>
 
       {/* Stop clicks on the image/caption itself from closing the overlay */}
       <div className={styles.stage} onClick={(e) => e.stopPropagation()}>
-        <img src={cert.image} alt={`Sertifikat ${cert.title} — ${cert.track}`} className={styles.image} />
+        <img src={cert.image} alt={`Certificate: ${cert.title} — ${cert.track}`} className={styles.image} />
         <div className={styles.caption}>
           <span className={styles.captionTitle}>{cert.title}</span>
           <span className={styles.captionMeta}>{cert.track} · {cert.dateLabel}</span>
+          {cert.verificationUrl && (
+            <a
+              href={cert.verificationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.verifyLink}
+            >
+              Verify Official Credential ↗
+            </a>
+          )}
         </div>
       </div>
     </div>

@@ -1,19 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { useTypewriter } from '../../hooks/useTypewriter';
+﻿import { useEffect, useRef, useState } from 'react';
 import styles from './LoadingScreen.module.css';
 
-const FULL_TEXT = 'RABIATUL HIKMAH';
-const TYPE_SPEED_MS = 90;
-const FADE_AT_MS = 2100;
-const DONE_AT_MS = 2500;
+const FADE_AT_MS = 1200;
+const DONE_AT_MS = 1600;
 
 export default function LoadingScreen({ onDone }) {
-  const typed = useTypewriter(FULL_TEXT, TYPE_SPEED_MS);
   const [fadingOut, setFadingOut] = useState(false);
+  const [count, setCount] = useState(0);
 
-  // Keep the latest onDone in a ref so the timer effect below can stay
-  // effectively "run once" without re-triggering (and resetting the
-  // timers) if the parent re-renders and passes a new function identity.
   const onDoneRef = useRef(onDone);
   useEffect(() => {
     onDoneRef.current = onDone;
@@ -23,11 +17,24 @@ export default function LoadingScreen({ onDone }) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const start = performance.now();
+    let rafId;
+    const tick = (now) => {
+      const elapsed = now - start;
+      const pct = Math.min(100, Math.round((elapsed / FADE_AT_MS) * 100));
+      setCount(pct);
+      if (pct < 100) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+
     const fadeTimer = setTimeout(() => setFadingOut(true), FADE_AT_MS);
     const doneTimer = setTimeout(() => onDoneRef.current?.(), DONE_AT_MS);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      cancelAnimationFrame(rafId);
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
     };
@@ -41,12 +48,13 @@ export default function LoadingScreen({ onDone }) {
       aria-label="Loading portfolio"
     >
       <div className={styles.content}>
-        <p className={styles.typed}>
-          {typed}
-          <span className={styles.cursor} aria-hidden="true" />
-        </p>
+        <span className={styles.eyebrow}>PORTFOLIO</span>
+        <div className={styles.nameWrap}>
+          <span className={styles.firstName}>Rabiatul</span>{' '}
+          <em className={styles.lastName}>Hikmah</em>
+        </div>
         <div className={styles.progressTrack} aria-hidden="true">
-          <div className={styles.progressBar} />
+          <div className={styles.progressBar} style={{ transform: `scaleX(${count / 100})` }} />
         </div>
       </div>
     </div>
