@@ -126,10 +126,11 @@ export default function Hero() {
                   }}
                 >
                   <img
-                    src="/hero/grass-cursor.png"
+                    src="/hero/grass-cursor.webp"
                     alt=""
-                    width={420}
-                    height={560}
+                    width={240}
+                    height={320}
+                    loading="eager"
                     decoding="async"
                     className={styles.grassCursorImg}
                   />
@@ -170,10 +171,11 @@ export default function Hero() {
                   }}
                 >
                   <img
-                    src="/hero/cute-cloud.png"
+                    src="/hero/cute-cloud.webp"
                     alt=""
-                    width={992}
-                    height={695}
+                    width={320}
+                    height={224}
+                    loading="eager"
                     decoding="async"
                     draggable={false}
                     className={styles.cuteCloudImg}
@@ -753,6 +755,7 @@ function FloatingLetterSprite({ item, index, shouldReduceMotion }) {
               alt=""
               width={item.width}
               height={item.height}
+              loading="eager"
               decoding="async"
               fetchPriority={index < 2 ? 'high' : undefined}
               draggable={false}
@@ -956,6 +959,7 @@ function FloatingCharmSprite({ item, shouldReduceMotion }) {
           alt=""
           width={item.width}
           height={item.height}
+          loading="eager"
           decoding="async"
           draggable={false}
           className={styles.letterFloatImg}

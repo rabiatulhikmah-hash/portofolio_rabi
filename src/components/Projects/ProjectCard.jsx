@@ -46,7 +46,10 @@ export default function ProjectCard({ project, index = 0 }) {
           <img
             src={image}
             alt={`Preview of ${name}`}
+            width={1600}
+            height={1000}
             loading="lazy"
+            decoding="async"
             className={styles.thumbImg}
           />
         ) : (

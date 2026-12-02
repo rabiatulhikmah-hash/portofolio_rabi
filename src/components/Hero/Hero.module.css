@@ -104,7 +104,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(10px, 1.5vh, 18px);
+  gap: clamp(10px, 1.5svh, 18px);
   position: relative;
   z-index: 2;
 }
@@ -149,7 +149,7 @@
   align-items: center;
   justify-items: center;
   text-align: center;
-  padding: clamp(8px, 1.8vh, 20px) 0 0;
+  padding: clamp(8px, 1.8svh, 20px) 0 0;
 }
 
 /* ==========================================================================
@@ -165,7 +165,7 @@
 /* 1. Compact Lush Leafy / Grassy 3D Cursor Arrow (Top-Left Anchor) */
 .grassCursorWrap {
   position: absolute;
-  top: clamp(4%, 6vh, 10%);
+  top: clamp(4%, 6svh, 10%);
   left: clamp(2%, 4.5vw, 7%);
   width: clamp(64px, 6vw, 90px);
   pointer-events: none;
@@ -184,7 +184,7 @@
 /* 2. Cute 3D Fluffy Winking Cloud (Top-Right Diagonal Balance) */
 .cuteCloudWrap {
   position: absolute;
-  top: clamp(4%, 6vh, 10%);
+  top: clamp(4%, 6svh, 10%);
   right: clamp(2%, 4.5vw, 7%);
   width: clamp(78px, 7.6vw, 114px);
   pointer-events: auto;
@@ -603,7 +603,7 @@
   gap: 16px;
   position: relative;
   z-index: 5;
-  padding-top: clamp(8px, 1.5vh, 18px);
+  padding-top: clamp(8px, 1.5svh, 18px);
 }
 
 .dockLeft {
@@ -986,5 +986,32 @@
 
   .scrollTrackBar {
     width: 48px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topMeta {
+    font-size: 0.66rem;
+    gap: 4px 10px;
+  }
+
+  .titleArtworkWrap {
+    width: min(320px, 92vw);
+  }
+}
+
+@media (max-height: 760px) and (min-width: 721px) {
+  .hero {
+    padding-top: calc(74px + env(safe-area-inset-top, 0px));
+  }
+
+  .titleArtworkWrap {
+    width: min(620px, 68vw, 94dvh);
+  }
+}
+
+@media (pointer: coarse) {
+  .horizontalScrollCue {
+    min-block-size: var(--target-size);
   }
 }

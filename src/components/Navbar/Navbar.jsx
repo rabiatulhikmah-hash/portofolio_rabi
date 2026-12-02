@@ -6,14 +6,18 @@ import styles from './Navbar.module.css';
 const SUBPAGE_MAP = {
   about: 'about',
   certificates: 'certificates',
-  contact: 'contact',
 };
 
 const REVERSE_SUBPAGE_MAP = {
   about: 'about',
   certificates: 'certificates',
-  contact: 'contact',
 };
+
+function getNavHref(id) {
+  if (id === 'hero') return '/';
+  if (SUBPAGE_MAP[id]) return `/${SUBPAGE_MAP[id]}`;
+  return `/#${id}`;
+}
 
 export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,7 +27,6 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
   // - on 'home' -> 'hero' (Home) is active
   // - on 'about' -> 'about' (About) is active
   // - on 'works' -> 'projects' (Works) is active
-  // - on 'contact' -> Let's Talk CTA button is active
   const effectiveActiveId =
     currentPage === 'home'
       ? 'hero'
@@ -48,12 +51,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
       return;
     }
 
-    if (id === 'contact') {
-      onNavigate?.('contact');
-      return;
-    }
-
-    // Direct routing for About, Works, Certificates:
+    // Direct routing for About, Certificates:
     // Navigates directly to the dedicated page from anywhere (Home or other pages)
     if (SUBPAGE_MAP[id]) {
       onNavigate?.(SUBPAGE_MAP[id]);
@@ -68,34 +66,42 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
     }
   };
 
+  const handleNavAnchorClick = (e, id) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    handleLinkClick(id);
+  };
+
   return (
     <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.inner}>
         {/* Brand Name on Left */}
-        <button
-          type="button"
+        <a
+          href="/"
           className={styles.brand}
-          onClick={() => handleLinkClick('hero')}
-          aria-label="Rabiatul Hikmah — Back to top"
+          onClick={(e) => handleNavAnchorClick(e, 'hero')}
+          aria-label="Rabiatul Hikmah — Home"
         >
           <span className={styles.brandName}>RABIATUL HIKMAH</span>
-        </button>
+        </a>
 
         {/* Center Navigation Pill: Only 3 Items (Home, About, Works) */}
         <nav aria-label="Primary navigation" className={styles.desktopNav}>
           <ul className={styles.links}>
             {topNavLinks.map((link) => (
               <li key={link.id}>
-                <button
-                  type="button"
+                <a
+                  href={getNavHref(link.id)}
                   className={`${styles.link} ${
                     effectiveActiveId === link.id ? styles.active : ''
                   }`}
-                  onClick={() => handleLinkClick(link.id)}
+                  onClick={(e) => handleNavAnchorClick(e, link.id)}
                   aria-current={effectiveActiveId === link.id ? 'page' : undefined}
                 >
                   <span>{link.label}</span>
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -107,16 +113,16 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
             <ul className={styles.mobileLinks}>
               {allNavLinks.map((link) => (
                 <li key={`mobile-${link.id}`}>
-                  <button
-                    type="button"
+                  <a
+                    href={getNavHref(link.id)}
                     className={`${styles.mobileLink} ${
                       effectiveActiveId === link.id ? styles.active : ''
                     }`}
-                    onClick={() => handleLinkClick(link.id)}
+                    onClick={(e) => handleNavAnchorClick(e, link.id)}
                     aria-current={effectiveActiveId === link.id ? 'page' : undefined}
                   >
                     <span>{link.label}</span>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -125,16 +131,13 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
 
         {/* Far Right Action Button (Let's Talk CTA) */}
         <div className={styles.rightActions}>
-          <button
-            type="button"
-            className={`${styles.ctaPill} ${
-              currentPage === 'contact' ? styles.ctaPillActive : ''
-            }`}
-            onClick={() => handleLinkClick('contact')}
-            aria-current={currentPage === 'contact' ? 'page' : undefined}
+          <a
+            href="/#contact"
+            className={styles.ctaPill}
+            onClick={(e) => handleNavAnchorClick(e, 'contact')}
           >
-            <span>Let's Talk</span>
-          </button>
+            <span>Let&apos;s Talk</span>
+          </a>
 
           <button
             type="button"

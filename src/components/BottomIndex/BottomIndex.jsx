@@ -15,7 +15,6 @@ const SECTION_IDS = [
 const SUBPAGE_TARGETS = {
   about: 'about',
   certificates: 'certificates',
-  contact: 'contact',
 };
 
 export default function BottomIndex({ currentPage = 'home', onNavigate }) {
@@ -39,11 +38,10 @@ export default function BottomIndex({ currentPage = 'home', onNavigate }) {
     return null;
   }
 
-  // Hidden on Hero, on Contact page, when active section is contact, or near bottom
+  // Hidden on Hero, when active section is contact, or near bottom
   const isHidden =
-    (currentPage === 'home' &&
-      (activeSectionId === 'hero' || !activeSectionId || activeSectionId === 'contact' || nearBottom)) ||
-    currentPage === 'contact';
+    currentPage === 'home' &&
+    (activeSectionId === 'hero' || !activeSectionId || activeSectionId === 'contact' || nearBottom);
 
   const handleItemClick = (id) => {
     if (currentPage !== 'home') {
@@ -61,6 +59,14 @@ export default function BottomIndex({ currentPage = 'home', onNavigate }) {
     }
   };
 
+  const handleAnchorClick = (e, id) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    handleItemClick(id);
+  };
+
   return (
     <aside
       className={`${styles.bottomIndex} ${isHidden ? styles.hidden : ''}`}
@@ -73,18 +79,21 @@ export default function BottomIndex({ currentPage = 'home', onNavigate }) {
               ? activeSectionId === item.id
               : (item.id === 'certificates' && currentPage === 'certificates') ||
                 (item.id === 'about' && currentPage === 'about');
+          const href = SUBPAGE_TARGETS[item.id]
+            ? `/${SUBPAGE_TARGETS[item.id]}`
+            : `/#${item.id}`;
 
           return (
-            <button
+            <a
               key={item.id}
-              type="button"
+              href={href}
               className={`${styles.indexRow} ${isActive ? styles.activeRow : ''}`}
-              onClick={() => handleItemClick(item.id)}
+              onClick={(e) => handleAnchorClick(e, item.id)}
               aria-current={isActive ? 'true' : undefined}
             >
               <span className={styles.bulletDot} aria-hidden="true" />
               <span className={styles.titleCol}>{item.label}</span>
-            </button>
+            </a>
           );
         })}
       </nav>

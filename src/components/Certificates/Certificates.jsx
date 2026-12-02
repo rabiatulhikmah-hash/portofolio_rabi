@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -11,8 +11,9 @@ import {
 import { certificates } from '../../data/certificates';
 import Icon from '../Icon/Icon';
 import CertificateCard from './CertificateCard';
-import CertificateLightbox from './CertificateLightbox';
 import styles from './Certificates.module.css';
+
+const CertificateLightbox = lazy(() => import('./CertificateLightbox'));
 
 const AUTO_CYCLE_MS = 1500;
 const WING_DEPTH = 3; // 3 stacked plates per side + 1 central spotlight = balanced inside container
@@ -92,10 +93,14 @@ export default function Certificates({ mode = 'preview', onNavigate }) {
           </div>
         </div>
 
-        <CertificateLightbox
-          cert={lightboxCert}
-          onClose={() => setLightboxCert(null)}
-        />
+        {lightboxCert && (
+          <Suspense fallback={null}>
+            <CertificateLightbox
+              cert={lightboxCert}
+              onClose={() => setLightboxCert(null)}
+            />
+          </Suspense>
+        )}
       </article>
     );
   }
@@ -175,7 +180,7 @@ function DualWingCertificatesStage({
   }, [shouldReduceMotion, isPaused, isHovering, lightboxCert, stepBy]);
 
   // Balanced container geometry: keeps both side stacks framed neatly inside `--max-w`
-  const isCompact = stageWidth < 680;
+  const isCompact = stageWidth < 760;
   const wingDepthVisible = isCompact ? 2 : WING_DEPTH;
   const wingBaseX = isCompact
     ? Math.max(96, stageWidth * 0.24)
@@ -447,6 +452,10 @@ function DualWingCertificatesStage({
                         <img
                           src={cert.image}
                           alt={`Certificate: ${cert.title} — ${cert.track}`}
+                          width={1104}
+                          height={781}
+                          loading="lazy"
+                          decoding="async"
                           className={styles.plateVisualImg}
                           draggable={false}
                         />
@@ -558,7 +567,11 @@ function DualWingCertificatesStage({
         </div>
       </div>
 
-      <CertificateLightbox cert={lightboxCert} onClose={onCloseCert} />
+      {lightboxCert && (
+        <Suspense fallback={null}>
+          <CertificateLightbox cert={lightboxCert} onClose={onCloseCert} />
+        </Suspense>
+      )}
     </section>
   );
 }

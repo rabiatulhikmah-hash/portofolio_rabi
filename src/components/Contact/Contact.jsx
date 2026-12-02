@@ -8,7 +8,7 @@ const initialForm = { name: '', email: '', message: '' };
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Contact({ mode = 'page', onNavigate }) {
+export default function Contact({ mode = 'landing', onNavigate }) {
   const [copied, setCopied] = useState(false);
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('idle');
@@ -86,7 +86,7 @@ export default function Contact({ mode = 'page', onNavigate }) {
             <button
               type="button"
               className={styles.quickTalkBtn}
-              onClick={() => onNavigate?.('contact')}
+              onClick={() => onNavigate?.('home', 'contact')}
             >
               <span>LET&apos;S TALK</span>
               <Icon name="arrow-up-right" size={18} />

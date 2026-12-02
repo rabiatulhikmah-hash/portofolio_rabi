@@ -12,6 +12,15 @@ const GRID_MARQUEE_DELAY_MS = 260;
 const ROW_TOP = projects.slice(0, 4);
 const ROW_BOTTOM = projects.slice(4, 8);
 const CLONE_PASSES = [1, 2];
+const TILE_SIZES = '(max-width: 680px) 72vw, (max-width: 1040px) 42vw, 390px';
+const FOLDER_SIZES = '(max-width: 680px) 34vw, 180px';
+const GALLERY_SIZES = '(max-width: 860px) 92vw, 62vw';
+
+function getMockupSrcSet(src) {
+  return src?.endsWith('.webp')
+    ? `${src.replace(/\.webp$/i, '-sm.webp')} 800w, ${src} 1600w`
+    : undefined;
+}
 
 const BURST_SCATTER = [
   { dx: -0.34, dy: -0.28, rz: -14, ry: 18, rx: 8, s: 0.64, z: 34 },
@@ -272,9 +281,14 @@ export default function Projects() {
                 <span className={styles.tileLensFrame}>
                   <img
                     src={project.image}
+                    srcSet={getMockupSrcSet(project.image)}
+                    sizes={TILE_SIZES}
                     alt={project.name}
+                    width={1600}
+                    height={1000}
                     draggable={false}
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                     className={styles.tileImg}
                   />
                 </span>
@@ -341,9 +355,14 @@ export default function Projects() {
                   <span className={styles.tileLensFrame}>
                     <img
                       src={project.image}
+                      srcSet={getMockupSrcSet(project.image)}
+                      sizes={TILE_SIZES}
                       alt={project.name}
+                      width={1600}
+                      height={1000}
                       draggable={false}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       className={styles.tileImg}
                     />
                   </span>
@@ -381,9 +400,14 @@ export default function Projects() {
                       <span className={styles.tileLensFrame}>
                         <img
                           src={project.image}
+                          srcSet={getMockupSrcSet(project.image)}
+                          sizes={TILE_SIZES}
                           alt=""
+                          width={1600}
+                          height={1000}
                           draggable={false}
-                          loading="eager"
+                          loading="lazy"
+                          decoding="async"
                           className={styles.tileImg}
                         />
                       </span>
@@ -484,9 +508,14 @@ export default function Projects() {
                     >
                       <img
                         src={project.image}
+                        srcSet={getMockupSrcSet(project.image)}
+                        sizes={FOLDER_SIZES}
                         alt=""
+                        width={1600}
+                        height={1000}
                         draggable={false}
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                         className={styles.plateImg}
                       />
                     </motion.div>
@@ -698,9 +727,14 @@ export default function Projects() {
                         <span className={styles.tileLensFrame}>
                           <img
                             src={project.image}
+                            srcSet={getMockupSrcSet(project.image)}
+                            sizes={TILE_SIZES}
                             alt={project.name}
+                            width={1600}
+                            height={1000}
                             draggable={false}
-                            loading="eager"
+                            loading="lazy"
+                            decoding="async"
                             className={styles.tileImg}
                           />
                         </span>
@@ -1001,7 +1035,12 @@ function ExhibitionGalleryDialog({
                   >
                     <img
                       src={activeProject.image}
+                      srcSet={getMockupSrcSet(activeProject.image)}
+                      sizes={GALLERY_SIZES}
                       alt={activeProject.name}
+                      width={1600}
+                      height={1000}
+                      decoding="async"
                       draggable={false}
                       className={`${styles.galleryImg} ${
                         activeProject.imageFit === 'contain'

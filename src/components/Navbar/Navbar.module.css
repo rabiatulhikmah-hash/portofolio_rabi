@@ -359,3 +359,11 @@
     right: max(12px, env(safe-area-inset-right, 0px));
   }
 }
+
+@media (pointer: coarse) {
+  .brand,
+  .link,
+  .ctaPill {
+    min-block-size: var(--target-size);
+  }
+}

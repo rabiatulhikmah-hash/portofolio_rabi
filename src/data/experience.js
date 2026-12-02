@@ -3,12 +3,12 @@
 // Academic credentials, industry internships, and engineering cohorts
 // ─────────────────────────────────────────────────────────────────
 
-import mulawarmanLogo from '../assets/journey/mulawarman.png';
-import inforsaLogo from '../assets/journey/inforsa.png';
-import codingcampLogo from '../assets/journey/codingcamp.jpg';
-import asalabLogo from '../assets/journey/aslab.jpg';
-import asahLogo from '../assets/journey/asah.jpg';
-import barqunLogo from '../assets/journey/barqun.png';
+import mulawarmanLogo from '../assets/journey/mulawarman.webp';
+import inforsaLogo from '../assets/journey/inforsa.webp';
+import codingcampLogo from '../assets/journey/codingcamp.webp';
+import asalabLogo from '../assets/journey/aslab.webp';
+import asahLogo from '../assets/journey/asah.webp';
+import barqunLogo from '../assets/journey/barqun.webp';
 
 export const experience = [
   {

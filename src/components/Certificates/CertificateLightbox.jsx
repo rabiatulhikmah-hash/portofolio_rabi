@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Icon from '../Icon/Icon';
 import styles from './CertificateLightbox.module.css';
 
@@ -26,9 +27,9 @@ export default function CertificateLightbox({ cert, onClose }) {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       className={styles.overlay}
       role="dialog"
@@ -42,7 +43,14 @@ export default function CertificateLightbox({ cert, onClose }) {
 
       {/* Stop clicks on the image/caption itself from closing the overlay */}
       <div className={styles.stage} onClick={(e) => e.stopPropagation()}>
-        <img src={cert.image} alt={`Certificate: ${cert.title} — ${cert.track}`} className={styles.image} />
+        <img
+          src={cert.image}
+          alt={`Certificate: ${cert.title} — ${cert.track}`}
+          width={1104}
+          height={781}
+          decoding="async"
+          className={styles.image}
+        />
         <div className={styles.caption}>
           <span className={styles.captionTitle}>{cert.title}</span>
           <span className={styles.captionMeta}>{cert.track} · {cert.dateLabel}</span>
@@ -58,6 +66,7 @@ export default function CertificateLightbox({ cert, onClose }) {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -14,6 +14,11 @@ export default function LoadingScreen({ onDone }) {
   }, [onDone]);
 
   useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+      onDoneRef.current?.();
+      return undefined;
+    }
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 

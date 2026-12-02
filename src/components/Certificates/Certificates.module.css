@@ -1,5 +1,5 @@
 .certificates {
-  padding: clamp(88px, 13vh, 148px) 0;
+  padding: clamp(88px, 13svh, 148px) 0;
   background: var(--bg-deep);
   border-bottom: 1px solid var(--glass-border);
   overflow: hidden;
@@ -34,7 +34,7 @@
    TYPOGRAPHIC TITLE STAGE
    ========================================================================== */
 .karolTitleStage {
-  padding: clamp(32px, 5vh, 52px) 0 clamp(20px, 3.5vh, 34px);
+  padding: clamp(32px, 5svh, 52px) 0 clamp(20px, 3.5svh, 34px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -103,7 +103,7 @@
   position: relative;
   width: 100%;
   margin-top: 8px;
-  padding: clamp(16px, 3vh, 28px) 0 clamp(20px, 3.2vh, 32px);
+  padding: clamp(16px, 3svh, 28px) 0 clamp(20px, 3.2svh, 32px);
   overflow: visible;
   outline: none;
   background: transparent;
@@ -724,7 +724,7 @@
   gap: 16px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--glass-border);
-  margin-bottom: clamp(40px, 7vh, 72px);
+  margin-bottom: clamp(40px, 7svh, 72px);
   flex-wrap: wrap;
 }
 
@@ -828,6 +828,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
 }
 
 .gridItem .card {
@@ -862,8 +864,8 @@
 }
 
 .nextPageBanner {
-  margin-top: clamp(56px, 8vh, 88px);
-  padding: clamp(32px, 5vh, 52px);
+  margin-top: clamp(56px, 8svh, 88px);
+  padding: clamp(32px, 5svh, 52px);
   border-radius: 28px;
   border: 1px solid var(--ui-card-border);
   background: var(--ui-card-bg);
@@ -905,6 +907,14 @@
   font-size: clamp(1.8rem, 4vw, 3.2rem);
   letter-spacing: -0.025em;
   color: var(--frost);
+}
+
+@media (pointer: coarse) {
+  .wingNavBtn,
+  .pauseToggleBtn,
+  .inspectInlineBtn {
+    min-block-size: var(--target-size);
+  }
 }
 
 @media (max-width: 960px) {

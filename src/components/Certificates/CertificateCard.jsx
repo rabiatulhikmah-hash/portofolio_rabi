@@ -21,7 +21,15 @@ export default function CertificateCard({ title, track, dateLabel, icon, image, 
         aria-hidden={hidden || undefined}
         tabIndex={hidden ? -1 : undefined}
       >
-        <img src={image} alt={hidden ? '' : alt} loading="lazy" className={styles.image} />
+        <img
+          src={image}
+          alt={hidden ? '' : alt}
+          width={1104}
+          height={781}
+          loading="lazy"
+          decoding="async"
+          className={styles.image}
+        />
         <span className={styles.caption}>
           <span className={styles.captionTitle}>{title}</span>
           <span className={styles.captionMeta}>{track} · {dateLabel}</span>

@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { PAGE_SEO } from './data/seo';
+import { applyPageSeo } from './utils/seo';
 import LoadingScreen from './components/LoadingScreen/LoadingScreen';
 import CursorGlow from './components/CursorGlow/CursorGlow';
 import Navbar from './components/Navbar/Navbar';
@@ -10,68 +12,122 @@ import Projects from './components/Projects/Projects';
 import Certificates from './components/Certificates/Certificates';
 import Contact from './components/Contact/Contact';
 
-const VALID_PAGES = new Set(['home', 'about', 'certificates', 'contact']);
+const VALID_PAGES = new Set(['home', 'about', 'certificates']);
 
-function parsePageFromHash() {
+function parsePageFromLocation() {
   if (typeof window === 'undefined') return 'home';
-  const raw = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
-  return VALID_PAGES.has(raw) ? raw : 'home';
+  const rawHash = window.location.hash;
+  if (rawHash.startsWith('#/')) {
+    const hashPage = rawHash.replace(/^#\/?/, '').trim().toLowerCase();
+    if (VALID_PAGES.has(hashPage)) return hashPage;
+  }
+  const cleanPath = window.location.pathname
+    .replace(/\.html$/i, '')
+    .replace(/^\/+|\/+$/g, '')
+    .toLowerCase();
+  return cleanPath && VALID_PAGES.has(cleanPath) ? cleanPath : 'home';
 }
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(parsePageFromHash);
+  const [currentPage, setCurrentPage] = useState(parsePageFromLocation);
 
-  const navigateTo = useCallback((targetPage, scrollTargetId = null) => {
-    const nextPage = VALID_PAGES.has(targetPage) ? targetPage : 'home';
-    const nextHash = nextPage === 'home' ? '#/' : `#/${nextPage}`;
+  const navigateTo = useCallback(
+    (targetPage, scrollTargetId = null) => {
+      const resolvedTarget = targetPage === 'contact' ? 'home' : targetPage;
+      const resolvedScrollId =
+        targetPage === 'contact' ? scrollTargetId || 'contact' : scrollTargetId;
+      const nextPage = VALID_PAGES.has(resolvedTarget) ? resolvedTarget : 'home';
+      const basePath = PAGE_SEO[nextPage]?.path || '/';
+      const nextUrl = resolvedScrollId ? `${basePath}#${resolvedScrollId}` : basePath;
 
-    const applyUpdate = () => {
-      setCurrentPage(nextPage);
-      if (window.location.hash !== nextHash) {
-        window.history.pushState({ page: nextPage }, '', nextHash);
+      if (resolvedScrollId && currentPage === nextPage) {
+        const currentFullUrl = `${window.location.pathname}${window.location.hash}`;
+        if (currentFullUrl !== nextUrl) {
+          window.history.pushState({ page: nextPage }, '', nextUrl);
+        }
+        document
+          .getElementById(resolvedScrollId)
+          ?.scrollIntoView({ behavior: 'smooth' });
+        return;
       }
-      if (!scrollTargetId) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-    };
 
-    const afterTransition = () => {
-      if (scrollTargetId) {
-        requestAnimationFrame(() => {
-          document
-            .getElementById(scrollTargetId)
-            ?.scrollIntoView({ behavior: 'smooth' });
+      const applyUpdate = () => {
+        setCurrentPage(nextPage);
+        const currentFullUrl = `${window.location.pathname}${window.location.hash}`;
+        if (currentFullUrl !== nextUrl) {
+          window.history.pushState({ page: nextPage }, '', nextUrl);
+        }
+        if (!resolvedScrollId) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      };
+
+      const afterTransition = () => {
+        if (resolvedScrollId) {
+          requestAnimationFrame(() => {
+            document
+              .getElementById(resolvedScrollId)
+              ?.scrollIntoView({ behavior: 'smooth' });
+          });
+        } else if (nextPage !== 'home') {
+          // Mandatory accessibility focus routing (modern-web-guidance: same-document-transitions)
+          document.getElementById('page-heading')?.focus({ preventScroll: true });
+        }
+      };
+
+      if (typeof document !== 'undefined' && document.startViewTransition) {
+        const transition = document.startViewTransition(() => {
+          applyUpdate();
         });
-      } else if (nextPage !== 'home') {
-        // Mandatory accessibility focus routing (modern-web-guidance: same-document-transitions)
-        document.getElementById('page-heading')?.focus({ preventScroll: true });
-      }
-    };
-
-    if (typeof document !== 'undefined' && document.startViewTransition) {
-      const transition = document.startViewTransition(() => {
+        transition.finished.finally(afterTransition);
+      } else {
         applyUpdate();
+        setTimeout(afterTransition, 30);
+      }
+    },
+    [currentPage],
+  );
+
+  useEffect(() => {
+    let scrollRaf;
+    const cleanPath = window.location.pathname
+      .replace(/\.html$/i, '')
+      .replace(/^\/+|\/+$/g, '')
+      .toLowerCase();
+    const rawHash = window.location.hash;
+
+    if (cleanPath === 'contact' || rawHash === '#/contact' || rawHash === '#contact') {
+      window.history.replaceState({ page: 'home' }, '', '/#contact');
+      scrollRaf = requestAnimationFrame(() => {
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
       });
-      transition.finished.finally(afterTransition);
-    } else {
-      applyUpdate();
-      setTimeout(afterTransition, 30);
+    } else if (rawHash.startsWith('#/')) {
+      const hashPage = rawHash.replace(/^#\/?/, '').trim().toLowerCase();
+      if (VALID_PAGES.has(hashPage)) {
+        window.history.replaceState(
+          { page: hashPage },
+          '',
+          PAGE_SEO[hashPage]?.path || '/',
+        );
+      }
     }
+
+    const handlePopOrHash = () => {
+      setCurrentPage(parsePageFromLocation());
+    };
+    window.addEventListener('popstate', handlePopOrHash);
+    window.addEventListener('hashchange', handlePopOrHash);
+    return () => {
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      window.removeEventListener('popstate', handlePopOrHash);
+      window.removeEventListener('hashchange', handlePopOrHash);
+    };
   }, []);
 
   useEffect(() => {
-    const handleHashOrPop = () => {
-      const page = parsePageFromHash();
-      setCurrentPage(page);
-    };
-    window.addEventListener('popstate', handleHashOrPop);
-    window.addEventListener('hashchange', handleHashOrPop);
-    return () => {
-      window.removeEventListener('popstate', handleHashOrPop);
-      window.removeEventListener('hashchange', handleHashOrPop);
-    };
-  }, []);
+    applyPageSeo(currentPage);
+  }, [currentPage]);
 
   return (
     <>
@@ -109,10 +165,6 @@ function App() {
 
         {currentPage === 'certificates' && (
           <Certificates mode="page" onNavigate={navigateTo} />
-        )}
-
-        {currentPage === 'contact' && (
-          <Contact mode="page" onNavigate={navigateTo} />
         )}
       </main>
     </>
